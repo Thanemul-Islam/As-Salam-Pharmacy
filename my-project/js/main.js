@@ -46,7 +46,7 @@ const sr = ScrollReveal({
   origin: 'bottom',
   distance: '60px',
   duration: 3000,
-  delay: 600,
+  delay: 250,
   // reset: true // resets animation
 });
 
@@ -56,7 +56,7 @@ sr.reveal('.hero__img');
 
 // stats
 sr.reveal('.stats__item', {
-  delay: 600,
+  delay: 250,
   distance: '100px',
   interval: 100,
   origin: 'top',
@@ -66,7 +66,7 @@ sr.reveal('.stats__item', {
 sr.reveal('.services');
 sr.reveal('.services__top');
 sr.reveal('.services__item', {
-  delay: 600,
+  delay: 250,
   distance: '100px',
   interval: 100,
   origin: 'bottom',
@@ -87,7 +87,7 @@ sr.reveal('.team__slider');
 // faq
 sr.reveal('.faq__title');
 sr.reveal('.faq__item', {
-  delay: 600,
+  delay: 250,
   distance: '100px',
   interval: 100,
   origin: 'bottom',
@@ -100,7 +100,7 @@ sr.reveal('.departments__container');
 // blog
 sr.reveal('.blog__title');
 sr.reveal('.blog__post', {
-  delay: 600,
+  delay: 250,
   distance: '100px',
   interval: 100,
   origin: 'bottom',
@@ -108,7 +108,7 @@ sr.reveal('.blog__post', {
 
 // brands
 sr.reveal('.brands__logo', {
-  delay: 600,
+  delay: 250,
   distance: '100px',
   interval: 100,
   origin: 'bottom',
@@ -120,7 +120,7 @@ sr.reveal('.newsletter__container');
 
 // footer
 sr.reveal('.footer__item', {
-  delay: 600,
+  delay: 250,
   distance: '100px',
   interval: 100,
   origin: 'bottom',

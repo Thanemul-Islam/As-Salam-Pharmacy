@@ -18,9 +18,9 @@ module.exports = {
         primary: '242a22b',
         secondary: '#8088080',
         accent: {
-          DEFAULT: '#1cbccf',
+          DEFAULT: '#597b60',
           secondary: '#18abbc',
-          tertiary: '#90c6cd',
+          tertiary: '#499362',
         },
         grey: '#e8f0f1'
       },
