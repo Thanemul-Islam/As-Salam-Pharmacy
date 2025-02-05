@@ -30,7 +30,7 @@
         <!-- logo -->
         <div class="flex justify-center lg:justify-normal">
           <a href="#">
-            <img src="./assets/img/header/logo.svg" alt="" />
+            <img src="./assets/img/header/as-salam.png" alt="" width="150" height="150" />
           </a>
         </div>
 
@@ -50,11 +50,15 @@
             <a href="tel:+7182910717" class="text-secondary">(718) 291 0717</a>
           </div>
           <!-- btn -->
+          <div
+          class="flex justify-center items-center gap-x-2 lg:justify-normal"
+        >
           <button
             class="btn btn-sm btn-outline w-[240px] lg:w-auto mx-auto lg:mx-0"
           >
             Opening Hours
           </button>
+          </div>
           <!-- mobile nav -->
           <nav
             class="mnav bg-white fixed w-[300px] top-0 h-screen -left-[300px] shadow-2xl lg:hidden transition-all duration-300 z-20"
@@ -150,14 +154,14 @@
                 <a
                   href="#"
                   class="border-r pr-4 text-secondary hover:text-accent transition-all duration-300"
-                  >Doctors</a
+                  >Staff</a
                 >
               </li>
               <li>
                 <a
                   href="#"
                   class="border-r pr-4 text-secondary hover:text-accent transition-all duration-300"
-                  >Department</a
+                  >Patient Education</a
                 >
               </li>
               <li>
@@ -171,7 +175,7 @@
                 <a
                   href="#"
                   class="border-r pr-4 text-secondary hover:text-accent transition-all duration-300"
-                  >Blog</a
+                  >Pill Identifier</a
                 >
               </li>
               <li>
@@ -227,14 +231,18 @@
             <h1 class="h1 mb-6">We care about your health</h1>
             <!-- desc -->
             <p class="mb-[42px] md:max-w-xl">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Provident
-              commodi eveniet asperiores similique officia, praesentium placeat
-              esse aperiam deserunt est.
+              At As-Salam Pharmacy, we’re more than just a pharmacy—we’re your trusted health partner. From prescription fulfillment to wellness counseling and specialized health services, our team is here to support your well-being. Your health is our priority, and we’re always ready to help with expert care and personalized service.
             </p>
             <!-- btn -->
-            <button class="btn btn-lg btn-accent mx-auto xl:mx-0">
-              Contact us
-            </button>
+            <div class="relative inline-block">
+              <button onclick="toggleDropdown()" class="btn btn-lg btn-accent mx-auto xl:mx-0">
+                Contact Us
+              </button>
+              <div id="contactDropdown" class="absolute hidden top-0 left-full ml-2 bg-white border rounded-md shadow-lg w-40">
+                <a href="tel:+7182910717" class="block px-4 py-2 hover:bg-gray-200">📞 Call Us</a>
+                <a href="mailto:assalamrxstore@gmail.com" class="block px-4 py-2 hover:bg-gray-200">📧 Email Us</a>
+              </div>
+            </div>
           </div>
           <!-- image -->
           <div class="hero__img hidden xl:flex max-w-[814px] self-end">
@@ -244,7 +252,11 @@
       </div>
     </section>
     <!-- end hero -->
-
+    <script>
+      function toggleDropdown() {
+        document.getElementById("contactDropdown").classList.toggle("hidden");
+      }
+    </script>
     <!-- stats -->
     <section class="stats section">
       <div class="container mx-auto">
@@ -268,27 +280,16 @@
             <div
               class="text-4xl xl:text-[64px] font-semibold text-accent-tertiary xl:mb-2"
             >
-              26
+              +10
             </div>
-            <div>Total Branches</div>
-          </div>
-          <!-- item -->
-          <div
-            class="stats__item flex-1 xl:border-r flex flex-col items-center"
-          >
-            <div
-              class="text-4xl xl:text-[64px] font-semibold text-accent-tertiary xl:mb-2"
-            >
-              +53
-            </div>
-            <div>Senior Doctors</div>
+            <div>Pharmacists</div>
           </div>
           <!-- item -->
           <div class="stats__item flex-1 flex flex-col items-center">
             <div
               class="text-4xl xl:text-[64px] font-semibold text-accent-tertiary xl:mb-2"
             >
-              +10
+              +15
             </div>
             <div>Years Experience</div>
           </div>
@@ -333,13 +334,27 @@
           >
             <!-- grid item icon -->
             <div class="mb-[15px]">
-              <img src="assets/icons/services/icon-1.svg" alt="" />
+              <img src="assets/icons/services/pharmacist.svg" alt="" />
             </div>
             <!-- grid item title -->
-            <h3 class="h3 mb-[10px]">General Practitioners</h3>
+            <h3 class="h3 mb-[10px]">Patient Counseling</h3>
             <!-- grid item description -->
             <p class="font-light leading-normal max-w-[300px]">
-              Lorem ipsum dolor sit amet consectetur adipisicing amet elit.
+              We provide personalized guidance to help you understand and follow your medications and treatment plans for better health outcomes.            </p>
+          </div>
+          <!-- grid item -->
+          <div
+            class="services__item bg-white p-[30px] rounded-[10px] shadow-custom2 min-h-[288px] flex flex-col items-center text-center"
+          >
+            <!-- grid item icon -->
+            <div class="mb-[15px]">
+              <img src="assets/icons/services/medicine.svg" alt="" />
+            </div>
+            <!-- grid item title -->
+            <h3 class="h3 mb-[10px]">Med Synchronization</h3>
+            <!-- grid item description -->
+            <p class="font-light leading-normal max-w-[300px]">
+              We synchronize your medication refills, ensuring you receive all your medications at the same time each month for easier management.
             </p>
           </div>
           <!-- grid item -->
@@ -348,30 +363,14 @@
           >
             <!-- grid item icon -->
             <div class="mb-[15px]">
-              <img src="assets/icons/services/icon-2.svg" alt="" />
+              <img src="assets/icons/services/vaccine.svg" alt="" />
             </div>
             <!-- grid item title -->
-            <h3 class="h3 mb-[10px]">Pregnancy Support</h3>
+            <h3 class="h3 mb-[10px]">Vaccinations</h3>
             <!-- grid item description -->
             <p class="font-light leading-normal max-w-[300px]">
-              Lorem ipsum dolor sit amet consectetur adipisicing amet elit.
-            </p>
-          </div>
-          <!-- grid item -->
-          <div
-            class="services__item bg-white p-[30px] rounded-[10px] shadow-custom2 min-h-[288px] flex flex-col items-center text-center"
-          >
-            <!-- grid item icon -->
-            <div class="mb-[15px]">
-              <img src="assets/icons/services/icon-3.svg" alt="" />
+              We are working on offering the required vaccinations, including those for Umrah, and will ensure you're up to date with the latest health regulations.
             </div>
-            <!-- grid item title -->
-            <h3 class="h3 mb-[10px]">Nutritional Support</h3>
-            <!-- grid item description -->
-            <p class="font-light leading-normal max-w-[300px]">
-              Lorem ipsum dolor sit amet consectetur adipisicing amet elit.
-            </p>
-          </div>
           <!-- grid item -->
           <div
             class="services__item bg-white p-[30px] rounded-[10px] shadow-custom2 min-h-[288px] flex flex-col items-center text-center"
@@ -381,12 +380,10 @@
               <img src="assets/icons/services/icon-4.svg" alt="" />
             </div>
             <!-- grid item title -->
-            <h3 class="h3 mb-[10px]">Pharmaceutical Care</h3>
+            <h3 class="h3 mb-[10px]">Your One-Stop Health & Wellness Store</h3>
             <!-- grid item description -->
             <p class="font-light leading-normal max-w-[300px]">
-              Lorem ipsum dolor sit amet consectetur adipisicing amet elit.
-            </p>
-          </div>
+              We offer a wide variety of health products, household items, and food, all in one convenient location to support your well-being.          </div>
         </div>
       </div>
     </section>
@@ -1121,45 +1118,6 @@
     </section>
     <!-- end brands -->
 
-    <!-- newsletter -->
-    <section
-      class="newsletter bg-accent md:h-[444px] py-12 flex items-center relative overflow-hidden"
-    >
-      <!-- pattern -->
-      <div class="absolute left-0 bottom-0">
-        <img src="assets/img/newsletter/pattern.svg" alt="" />
-      </div>
-      <!-- container -->
-      <div class="newsletter__container container mx-auto">
-        <!-- wrapper -->
-        <div class="flex flex-col lg:flex-row lg:items-center lg:gap-x-[58px]">
-          <!-- text -->
-          <div class="flex-1 z-10 text-center md:text-left">
-            <div
-              class="text-base uppercase text-white tracking-[2.24px] font-medium"
-            >
-              Our newsletter
-            </div>
-            <h1 class="h1 mb-4 text-white">Subscribe to get more updates</h1>
-          </div>
-          <!-- form -->
-          <form class="flex-1">
-            <div class="flex flex-col md:flex-row relative gap-y-4">
-              <input
-                type="text"
-                placeholder="Your email address"
-                class="rounded-full w-full h-[66px] bg-transparent border-2 border-white outline-none pl-[30px] placeholder:text-white focus:text-white"
-              />
-              <button class="btn btn-lg btn-white md:absolute right-0">
-                Subscribe
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-    <!-- end newsletter -->
-
     <!-- footer -->
     <footer class="footer pt-12 xl:pt-[150px]">
       <div class="container mx-auto pb-12 xl:pb-[100px]">
@@ -1168,7 +1126,7 @@
           <div class="footer__item flex-1">
             <!-- logo -->
             <a href="">
-              <img class="mb-[30px]" src="assets/img/header/logo.svg" alt="" />
+              <img class="mb-[30px]" src="assets/img/header/as-salam.png" alt="" width="100" height="100" />
             </a>
             <!-- description -->
             <p class="mb-[20px]">
@@ -1192,12 +1150,14 @@
             </div>
             <!-- socials -->
             <div class="flex gap-[14px] text-[30px]">
+            <a href="https://www.facebook.com/AsSalamPharmacyInc/" target="_blank">
               <div
                 class="p-[10px] rounded-[10px] shadow-custom2 text-accent-tertiary hover:text-accent cursor-pointer transition-all"
               >
                 <i class="ri-facebook-circle-fill"></i>
               </div>
-              <div
+            </a>
+              <!-- <div
                 class="p-[10px] rounded-[10px] shadow-custom2 text-accent-tertiary hover:text-accent cursor-pointer transition-all"
               >
                 <i class="ri-instagram-line"></i>
@@ -1211,7 +1171,7 @@
                 class="p-[10px] rounded-[10px] shadow-custom2 text-accent-tertiary hover:text-accent cursor-pointer transition-all"
               >
                 <i class="ri-linkedin-box-fill"></i>
-              </div>
+              </div> -->
             </div>
           </div>
           <!-- footer quick links section -->
@@ -1280,8 +1240,8 @@
                 <div
                   class="flex justify-between items-center border-b pb-[10px]"
                 >
-                  <div>Monday - Thursday</div>
-                  <div class="text-accent font-medium">8:00 Am - 6:00 Pm</div>
+                  <div>Monday - Friday</div>
+                  <div class="text-accent font-medium">10:00 Am - 8:00 Pm</div>
                 </div>
               </div>
               <!-- item -->
@@ -1289,8 +1249,17 @@
                 <div
                   class="flex justify-between items-center border-b pb-[10px]"
                 >
-                  <div>Friday - Saturday</div>
-                  <div class="text-accent font-medium">10:00 Am - 4:00 Pm</div>
+                  <div>Friday Prayer</div>
+                  <div class="text-accent font-medium">Closed 12:30 Pm - 1:30 Pm</div>
+                </div>
+              </div>
+              <!-- item -->
+              <div class="flex-1">
+                <div
+                  class="flex justify-between items-center border-b pb-[10px]"
+                >
+                  <div>Saturday</div>
+                  <div class="text-accent font-medium">10:00 Am - 6:00 Pm</div>
                 </div>
               </div>
               <!-- item -->
@@ -1299,16 +1268,7 @@
                   class="flex justify-between items-center border-b pb-[10px]"
                 >
                   <div>Sunday</div>
-                  <div class="text-accent font-medium">Emergency Only</div>
-                </div>
-              </div>
-              <!-- item -->
-              <div class="flex-1">
-                <div
-                  class="flex justify-between items-center border-b pb-[10px]"
-                >
-                  <div>Personal</div>
-                  <div class="text-accent font-medium">7:00 Am - 9:00 Pm</div>
+                  <div class="text-accent font-medium">10:30 Am - 6:00 Pm</div>
                 </div>
               </div>
             </div>
