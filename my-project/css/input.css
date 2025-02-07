@@ -44,7 +44,7 @@ h6 {
 }
 
 .btn-accent {
-  @apply bg-accent text-white hover:bg-accent-secondary;
+  @apply bg-accent text-white hover:bg-black;
 }
 
 .btn-white {
