@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>As-Salam Pharmacy</title>
     <!-- css -->
-    <link rel="stylesheet" href="dist/output.css" />
+    <link rel="stylesheet" href="../dist/output.css" />
     <!-- icons -->
     <link
       rel="stylesheet"
@@ -19,193 +19,30 @@
       rel="stylesheet"
     />
     <!-- swiper css -->
-    <link rel="stylesheet" href="css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="../css/swiper-bundle.min.css" />
   </head>
   <body class="bg-[#d6d6d4]">
-    <!-- header -->
-    <header class="py-8 lg:pt-6 lg:pb-14">
-      <div
-        class="container mx-auto lg:relative flex flex-col lg:flex-row lg:justify-between gap-y-4 lg:gap-y-0"
-      >
-        <!-- logo -->
-        <div class="flex justify-center lg:justify-normal">
-          <a href="#">
-            <img src="./assets/img/header/as-salam.png" alt="" width="150" height="150" />
-          </a>
-        </div>
+    <!-- SCRIPTS -->
+    <!-- swiper -->
+    <script src="../js/swiper-bundle.min.js"></script>
+    <!-- scroll reveal -->
+    <script src="../js/scrollreveal.min.js"></script>
+    <!-- main -->
+    <script src="../js/main.js"></script>
+    <script>
+      // Function to load external HTML into an element
+      function loadComponent(elementId, filePath) {
+          fetch(filePath)
+              .then(response => response.text())
+              .then(data => document.getElementById(elementId).innerHTML = data)
+              .catch(error => console.error('Error loading component:', error));
+      }
 
-        <div class="flex flex-col gap-y-4 lg:flex-row lg:gap-x-10 lg:gap-y-0">
-          <!-- location -->
-          <div
-            class="flex justify-center items-center gap-x-2 lg:justify-normal"
-          >
-            <i class="ri-map-pin-2-fill text-2xl text-accent"></i>
-            <a href="https://www.google.com/maps/dir//147-26+Hillside+Ave.,+Jamaica,+NY+11435/@40.7058539,-73.8910078,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x89c260c36391d265:0xb47c919df1a0b2c8!2m2!1d-73.8086309!2d40.7059049?entry=ttu&g_ep=EgoyMDI1MDEyOS4xIKXMDSoASAFQAw%3D%3D" class="text-secondary" target="_blank">14726 Hillside Avenue</a>
-          </div>
-          <!-- phone -->
-          <div
-            class="flex justify-center items-center gap-x-2 lg:justify-normal"
-          >
-            <i class="ri-phone-fill text-2xl text-accent"></i>
-            <a href="tel:+7182910717" class="text-secondary">(718) 291 0717</a>
-          </div>
-          <!-- btn -->
-          <div
-          class="flex justify-center items-center gap-x-2 lg:justify-normal"
-        >
-          <button
-            class="btn btn-sm btn-outline w-[240px] lg:w-auto mx-auto lg:mx-0"
-          >
-            Opening Hours
-          </button>
-          </div>
-          <!-- mobile nav -->
-          <nav
-            class="mnav bg-white fixed w-[300px] top-0 h-screen -left-[300px] shadow-2xl lg:hidden transition-all duration-300 z-20"
-          >
-            <!-- nav trigger btn -->
-            <div
-              class="mnav__close-btn bg-primary w-8 h-8 relative -right-full top-8 flex justify-center items-center rounded-tr-lg rounded-br-lg cursor-pointer transition-all"
-            >
-              <i
-                class="mnav__close-btn-icon ri-arrow-right-s-line text-2xl text-white"
-              ></i>
-            </div>
-
-            <!-- logo, list, form -->
-            <div class="px-12 flex flex-col gap-y-12 h-full">
-              <!-- logo -->
-              <a href="#">
-                <img src="assets/img/header/logo.svg" alt="" />
-              </a>
-              <!-- list -->
-              <ul class="flex flex-col gap-y-5">
-                <li>
-                  <a
-                    href="#"
-                    class="text-secondary hover:text-accent transition-all duration-300"
-                    >Home</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="text-secondary hover:text-accent transition-all duration-300"
-                    >About Us</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="text-secondary hover:text-accent transition-all duration-300"
-                    >Patient Education</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="text-secondary hover:text-accent transition-all duration-300"
-                    >Services</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="text-secondary hover:text-accent transition-all duration-300"
-                    >Pill Identifier</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="text-secondary hover:text-accent transition-all duration-300"
-                    >Contact</a
-                  >
-                </li>
-              </ul>
-              <!-- form -->
-              <form class="relative flex gap-x-[10px]">
-                <label for="mnav-search-input">
-                  <i class="ri-search-line text-2xl text-accent"></i>
-                </label>
-                <input
-                  type="text"
-                  id="mnav-search-input"
-                  placeholder="Search..."
-                  class="outline-none w-[160px] border-b-2 focus:border-b-2 focus:border-accent placeholder:italic"
-                />
-              </form>
-            </div>
-          </nav>
-          <!-- desktop nav -->
-          <nav
-            class="bg-white absolute w-full left-0 -bottom-[86px] shadow-custom1 h-16 rounded-[10px] hidden lg:flex lg:items-center lg:justify-between lg:px-[50px]"
-          >
-            <!-- list -->
-            <ul class="flex gap-x-4">
-              <li>
-                <a
-                  href="#"
-                  class="border-r pr-4 text-secondary hover:text-accent transition-all duration-300"
-                  >Home</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="border-r pr-4 text-secondary hover:text-accent transition-all duration-300"
-                  >About Us</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="border-r pr-4 text-secondary hover:text-accent transition-all duration-300"
-                  >Patient Education</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="border-r pr-4 text-secondary hover:text-accent transition-all duration-300"
-                  >Services</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="border-r pr-4 text-secondary hover:text-accent transition-all duration-300"
-                  >Pill Identifier</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="text-secondary hover:text-accent transition-all duration-300"
-                  >Contact</a
-                >
-              </li>
-            </ul>
-            <!-- form -->
-            <form class="relative flex gap-x-[10px]">
-              <label
-                for="search-input"
-                class="flex justify-center items-center group"
-              >
-                <i class="ri-search-line text-2xl text-accent"></i>
-              </label>
-              <input
-                type="text"
-                id="search-input"
-                placeholder="Search..."
-                class="outline-none w-[100px] focus:w-[180px] focus:border-b-2 focus:border-accent placeholder:italic placeholder:text-base transition-all duration-150"
-              />
-            </form>
-          </nav>
-        </div>
-      </div>
-    </header>
-
+      // Load the header and footer
+      loadComponent('header', '../header.html');
+      loadComponent('footer', '../footer.html');
+    </script>
+    <div id="header"></div> 
     <!-- hero -->
     <section class="hero bg-[#d6d6d4] py-12 xl:pt-12 xl:pb-0 overflow-hidden">
       <div class="container mx-auto h-full">
@@ -246,7 +83,7 @@
           </div>
           <!-- image -->
           <div class="hero__img hidden xl:flex max-w-[814px] self-end">
-            <img src="assets/img/hero/img.png" alt="" />
+            <img src="../assets/img/hero/img.png" alt="" />
           </div>
         </div>
       </div>
@@ -332,7 +169,7 @@
           >
             <!-- grid item icon -->
             <div class="mb-[15px]">
-              <img src="assets/icons/services/pharmacist.svg" alt="" />
+              <img src="../assets/icons/services/pharmacist.svg" alt="" />
             </div>
             <!-- grid item title -->
             <h3 class="h3 mb-[10px]">Patient Counseling</h3>
@@ -346,7 +183,7 @@
             >
             <!-- grid item icon -->
             <div class="mb-[15px]">
-              <img src="assets/icons/services/medicine.svg" alt="" />
+              <img src="../assets/icons/services/medicine.svg" alt="" />
             </div>
             <!-- grid item title -->
             <h3 class="h3 mb-[10px]">Med Synchronization</h3>
@@ -361,7 +198,7 @@
             >
             <!-- grid item icon -->
             <div class="mb-[15px]">
-              <img src="assets/icons/services/vaccine.svg" alt="" />
+              <img src="../assets/icons/services/vaccine.svg" alt="" />
             </div>
             <!-- grid item title -->
             <h3 class="h3 mb-[10px]">Vaccinations</h3>
@@ -375,7 +212,7 @@
             >
             <!-- grid item icon -->
             <div class="mb-[15px]">
-              <img src="assets/icons/services/icon-4.svg" alt="" />
+              <img src="../assets/icons/services/icon-4.svg" alt="" />
             </div>
             <!-- grid item title -->
             <h3 class="h3 mb-[10px]">Your One-Stop Health & Wellness Store</h3>
@@ -462,7 +299,7 @@
         <div class="flex flex-col items-center gap-x-14 xl:flex-row">
           <!-- img -->
           <div class="hidden xl:flex">
-            <img src="assets/img/testimonials/img.png" alt="" />
+            <img src="../assets/img/testimonials/img.png" alt="" />
           </div>
           <!-- slider -->
           <div class="max-w-[98%] xl:max-w-[710px]">
@@ -551,12 +388,12 @@
                   >
                     <!-- img -->
                     <div class="flex-1">
-                      <img src="assets/img/team/doctor-1.png" alt="" />
+                      <img src="../assets/img/team/doctor-1.png" alt="" />
                     </div>
                     <!-- info -->
                     <div class="flex-1 flex flex-col">
                       <!-- name -->
-                      <h4 class="h4 mb-[10px]">Nazumul Huda</h4>
+                      <h4 class="h4 mb-[10px]">Nazmul (Naz)</h4>
                       <!-- job -->
                       <div
                         class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
@@ -607,12 +444,12 @@
                   >
                     <!-- img -->
                     <div class="flex-1">
-                      <img src="assets/img/team/doctor-2.png" alt="" />
+                      <img src="../assets/img/team/doctor-2.png" alt="" />
                     </div>
                     <!-- info -->
                     <div class="flex-1 flex flex-col">
                       <!-- name -->
-                      <h4 class="h4 mb-[10px]">Asif Ahmed</h4>
+                      <h4 class="h4 mb-[10px]">Asif</h4>
                       <!-- job -->
                       <div
                         class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
@@ -668,7 +505,7 @@
                   >
                     <!-- img -->
                     <div class="flex-1">
-                      <img src="assets/img/team/doctor-1.png" alt="" />
+                      <img src="../assets/img/team/doctor-1.png" alt="" />
                     </div>
                     <!-- info -->
                     <div class="flex-1 flex flex-col">
@@ -724,12 +561,12 @@
                   >
                     <!-- img -->
                     <div class="flex-1">
-                      <img src="assets/img/team/doctor-2.png" alt="" />
+                      <img src="../assets/img/team/doctor-2.png" alt="" />
                     </div>
                     <!-- info -->
                     <div class="flex-1 flex flex-col">
                       <!-- name -->
-                      <h4 class="h4 mb-[10px]">Thanemul Islam</h4>
+                      <h4 class="h4 mb-[10px]">Thanem</h4>
                       <!-- job -->
                       <div
                         class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
@@ -805,10 +642,7 @@
             <!-- answer text -->
             <div class="faq__answer h-0 overflow-hidden">
               <p class="font-light">
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Hic,
-                ipsam est cumque repellendus omnis, quam magnam sequi autem nam
-                aliquam pariatur illo dignissimos magni! Cumque nihil quia animi
-                obcaecati autem!
+                Transferring a prescription is easy! Just call or visit us with your current pharmacy’s name and details, and we’ll handle the rest. If needed, we’ll also coordinate with your doctor to ensure a smooth transfer.
               </p>
             </div>
           </div>
@@ -829,10 +663,7 @@
             <!-- answer text -->
             <div class="faq__answer h-0 overflow-hidden">
               <p class="font-light">
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Hic,
-                ipsam est cumque repellendus omnis, quam magnam sequi autem nam
-                aliquam pariatur illo dignissimos magni! Cumque nihil quia animi
-                obcaecati autem!
+                Yes! We accept Medicaid, Medicare, CVS Caremark (including Metropolus, Affinity, Healthfirst, Fidelis, Blue Cross Blue Shield, and more), as well as most private insurance plans. Feel free to contact us to confirm coverage!
               </p>
             </div>
           </div>
@@ -854,10 +685,7 @@
             <!-- answer text -->
             <div class="faq__answer h-0 overflow-hidden">
               <p class="font-light">
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Hic,
-                ipsam est cumque repellendus omnis, quam magnam sequi autem nam
-                aliquam pariatur illo dignissimos magni! Cumque nihil quia animi
-                obcaecati autem!
+                Yes! During our opening hours, we offer walking-distance delivery for emergencies. For after-hours needs, we also provide delivery to ensure you get your medications when you need them. Please call us to confirm if delivery is available for your location.
               </p>
             </div>
           </div>
@@ -974,7 +802,7 @@
             <div class="relative overflow-hidden">
               <img
                 class="group-hover:scale-110 transition-all duration-500"
-                src="assets/img/blog/img-1.png"
+                src="../assets/img/blog/img-1.png"
                 alt=""
               />
               <!-- badge -->
@@ -1009,7 +837,7 @@
             <div class="relative overflow-hidden">
               <img
                 class="group-hover:scale-110 transition-all duration-500"
-                src="assets/img/blog/img-2.png"
+                src="../assets/img/blog/img-2.png"
                 alt=""
               />
               <!-- badge -->
@@ -1044,7 +872,7 @@
             <div class="relative overflow-hidden">
               <img
                 class="group-hover:scale-110 transition-all duration-500"
-                src="assets/img/blog/img-3.png"
+                src="../assets/img/blog/img-3.png"
                 alt=""
               />
               <!-- badge -->
@@ -1084,210 +912,40 @@
         >
           <img
             class="brands__logo"
-            src="assets/img/brands/brand-1.svg"
+            src="../assets/img/brands/Medicaid.png"
             alt=""
+            width="200"
+            height="100"
           />
           <img
             class="brands__logo"
-            src="assets/img/brands/brand-2.svg"
+            src="../assets/img/brands/medicare.png"
             alt=""
+            width="200"
+            height="100"
           />
           <img
             class="brands__logo"
-            src="assets/img/brands/brand-3.svg"
+            src="../assets/img/brands/cvs.png"
             alt=""
+            width="200"
+            height="100"
           />
           <img
             class="brands__logo"
-            src="assets/img/brands/brand-4.svg"
+            src="../assets/img/brands/noor.png"
             alt=""
-          />
-          <img
-            class="brands__logo"
-            src="assets/img/brands/brand-5.svg"
-            alt=""
+            width="200"
+            height="100"
           />
         </div>
       </div>
     </section>
     <!-- end brands -->
 
-    <!-- footer -->
-    <footer class="footer pt-12 xl:pt-[150px]">
-      <div class="container mx-auto pb-12 xl:pb-[100px]">
-        <div class="flex flex-col xl:flex-row gap-x-5 gap-y-10">
-          <!-- footer contact section -->
-          <div class="footer__item flex-1">
-            <!-- logo -->
-            <a href="">
-              <img class="mb-[30px]" src="assets/img/header/as-salam.png" alt="" width="100" height="100" />
-            </a>
-            <!-- description -->
-            <p class="mb-[20px]">
-              Your trusted local pharmacy, providing personalized care, multilingual support, and fast, reliable service for all your healthcare needs!
-            </p>
-            <!-- location, email & phone -->
-            <div class="flex flex-col gap-y-3 mb-10">
-              <div class="flex items-center gap-x-[6px]">
-                <i class="ri-map-pin-fill text-[24px] text-accent"></i>
-                <a href="https://www.google.com/maps/dir//147-26+Hillside+Ave.,+Jamaica,+NY+11435/@40.7058539,-73.8910078,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x89c260c36391d265:0xb47c919df1a0b2c8!2m2!1d-73.8086309!2d40.7059049?entry=ttu&g_ep=EgoyMDI1MDEyOS4xIKXMDSoASAFQAw%3D%3D" target="_blank">14726 Hillside Avenue</a>
-              </div>
-              <div class="flex items-center gap-x-[6px]">
-                <i class="ri-mail-fill text-[24px] text-accent"></i>
-                <div>assalamrxstore@gmail.com</div>
-              </div>
-              <div class="flex items-center gap-x-[6px]">
-                <i class="ri-phone-fill text-[24px] text-accent"></i>
-                <a href="tel:7182910717">(718) 291 0717</a>
-              </div>
-            </div>
-            <!-- socials -->
-            <div class="flex gap-[14px] text-[30px]">
-            <a href="https://www.facebook.com/AsSalamPharmacyInc/" target="_blank">
-              <div
-                class="p-[10px] rounded-[10px] shadow-custom2 text-accent-tertiary hover:text-accent cursor-pointer transition-all"
-              >
-                <i class="ri-facebook-circle-fill"></i>
-              </div>
-            </a>
-              <!-- <div
-                class="p-[10px] rounded-[10px] shadow-custom2 text-accent-tertiary hover:text-accent cursor-pointer transition-all"
-              >
-                <i class="ri-instagram-line"></i>
-              </div>
-              <div
-                class="p-[10px] rounded-[10px] shadow-custom2 text-accent-tertiary hover:text-accent cursor-pointer transition-all"
-              >
-                <i class="ri-twitter-fill"></i>
-              </div>
-              <div
-                class="p-[10px] rounded-[10px] shadow-custom2 text-accent-tertiary hover:text-accent cursor-pointer transition-all"
-              >
-                <i class="ri-linkedin-box-fill"></i>
-              </div> -->
-            </div>
-          </div>
-          <!-- footer quick links section -->
-          <!-- <div class="footer__item flex-1">
-            <h4 class="h4 mb-5">Quick Links</h4>
-            <div class="flex gap-x-5"> -->
-              <!-- list 1 -->
-              <!-- <ul class="flex-1 flex flex-col gap-y-5">
-                <li>
-                  <a href="#" class="hover:text-accent transition-all">Home</a>
-                </li>
-                <li>
-                  <a href="#" class="hover:text-accent transition-all"
-                    >Doctors</a
-                  >
-                </li>
-                <li>
-                  <a href="#" class="hover:text-accent transition-all"
-                    >Department</a
-                  >
-                </li>
-                <li>
-                  <a href="#" class="hover:text-accent transition-all"
-                    >Services</a
-                  >
-                </li>
-                <li>
-                  <a href="#" class="hover:text-accent transition-all">Blog</a>
-                </li>
-              </ul> -->
-              <!-- list 2 -->
-              <!-- <ul class="flex-1 flex flex-col gap-y-5">
-                <li>
-                  <a href="#" class="hover:text-accent transition-all"
-                    >Our Pricing</a
-                  >
-                </li>
-                <li>
-                  <a href="#" class="hover:text-accent transition-all"
-                    >Contact</a
-                  >
-                </li>
-                <li>
-                  <a href="#" class="hover:text-accent transition-all"
-                    >Careers</a
-                  >
-                </li>
-                <li>
-                  <a href="#" class="hover:text-accent transition-all">Faqs</a>
-                </li>
-                <li>
-                  <a href="#" class="hover:text-accent transition-all"
-                    >Privacy Policy</a
-                  >
-                </li>
-              </ul>
-            </div>
-          </div> -->
-          <!-- footer opening hours section -->
-          <div class="footer__item flex-1">
-            <h4 class="h4 mb-5">Opening Hours</h4>
-            <!-- list -->
-            <div class="flex flex-col gap-5">
-              <!-- item -->
-              <div class="flex-1">
-                <div
-                  class="flex justify-between items-center border-b pb-[10px]"
-                >
-                  <div>Monday - Friday</div>
-                  <div class="text-accent font-medium">10:00 Am - 8:00 Pm</div>
-                </div>
-              </div>
-              <!-- item -->
-              <div class="flex-1">
-                <div
-                  class="flex justify-between items-center border-b pb-[10px]"
-                >
-                  <div>Friday Prayer</div>
-                  <div class="text-accent font-medium">Closed 12:30 Pm - 1:30 Pm</div>
-                </div>
-              </div>
-              <!-- item -->
-              <div class="flex-1">
-                <div
-                  class="flex justify-between items-center border-b pb-[10px]"
-                >
-                  <div>Saturday</div>
-                  <div class="text-accent font-medium">10:00 Am - 6:00 Pm</div>
-                </div>
-              </div>
-              <!-- item -->
-              <div class="flex-1">
-                <div
-                  class="flex justify-between items-center border-b pb-[10px]"
-                >
-                  <div>Sunday</div>
-                  <div class="text-accent font-medium">10:30 Am - 6:00 Pm</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- copyright -->
-      <div class="py-[30px] border-t">
-        <div class="container mx-auto text-center">
-          <div class="font-light text-base">
-            &copy; 2025 As-Salam Pharmacy - All rights reserved.
-          </div>
-        </div>
-      </div>
-    </footer>
-    <!-- end footer -->
+    <div id="footer"></div>
 
     <!-- temp div -->
     <!-- <div class="h-[4000px]"></div> -->
-
-    <!-- SCRIPTS -->
-    <!-- swiper -->
-    <script src="js/swiper-bundle.min.js"></script>
-    <!-- scroll reveal -->
-    <script src="js/scrollreveal.min.js"></script>
-    <!-- main -->
-    <script src="js/main.js"></script>
   </body>
 </html>
