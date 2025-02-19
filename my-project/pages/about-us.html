@@ -22,13 +22,6 @@
         <link rel="stylesheet" href="../css/swiper-bundle.min.css" />
     </head>
     <body class="bg-[#d6d6d4]">
-        <!-- SCRIPTS -->
-        <!-- swiper -->
-        <script src="../js/swiper-bundle.min.js"></script>
-        <!-- scroll reveal -->
-        <script src="../js/scrollreveal.min.js"></script>
-        <!-- main -->
-        <script src="../js/main.js"></script>
         <script>
         // Function to load external HTML into an element
         function loadComponent(elementId, filePath) {
@@ -43,9 +36,271 @@
         loadComponent('footer', '../footer.html');
         </script>
         <div id="header"></div> 
-        
+        <section class="hero bg-[#d6d6d4] py-12 xl:pt-12 xl:pb-0 overflow-hidden">
+            <div class="container mx-auto h-full px-8 md:px-16 lg:px-24 xl:px-32 flex flex-col items-center text-center">
+                <!-- text -->
+                <div class="hero__text w-full max-w-4xl">
+                    <!-- title -->
+                    <h1 class="h1 mb-6">Our Mission</h1>
+                    <!-- desc -->
+                    <p class="mb-[42px]">
+                        At As-Salam Pharmacy, your health is our top priority. We are committed to providing personalized care and support to ensure you receive the best possible pharmacy services. Whether it’s through medication management, expert advice, or dedicated customer service, we go the extra mile to make sure your well-being is always at the forefront. With our team of professionals by your side, you can trust that your health matters to us every step of the way.                    </p>
+                </div>
+
+                <hr class="w-full" />
+
+                <!-- image -->
+                <div class="hero__img w-full max-w-4xl mb-[42px]">
+                    <img src="../assets/img/hero/img.png" alt="" class="w-full h-auto" />
+                </div>
+
+                <hr class="w-full mb-[42px]" />
+            </div>
+        </section>
+        <div class="hero__text w-full max-w-4xl justify-center text-center">
+            <!-- title -->
+            <h1 class="h1 mb-1">Meet our Team</h1>
+        </div>
+        <!-- team -->
+        <section class="team section">
+            <div class="container mx-auto">
+            <!-- title -->
+            <h2 class="team__title h2 mb-[50px] text-center xl:text-left">
+                Back-End Staff
+            </h2>
+            <!-- slider -->
+            <div class="team__slider swiper min-h-[400px]">
+                <!-- additional required wrapper -->
+                <div class="swiper-wrapper">
+                <!-- slide 1 -->
+                <div class="swiper-slide">
+                    <div class="flex flex-col md:flex-row gap-9">
+                    <!-- item -->
+                    <div class="flex-1 flex flex-col xl:flex-row">
+                        <div
+                        class="flex flex-col xl:flex-row items-center gap-[30px]"
+                        >
+                        <!-- img -->
+                        <div class="flex-1">
+                            <img src="../assets/img/team/doctor-1.png" alt="" />
+                        </div>
+                        <!-- info -->
+                        <div class="flex-1 flex flex-col">
+                            <!-- name -->
+                            <h4 class="h4 mb-[10px]">Nazmul (Naz)</h4>
+                            <!-- job -->
+                            <div
+                            class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
+                            >
+                            Supervising Pharmacist / Owner
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <!-- item -->
+                    <div class="flex-1 flex flex-col xl:flex-row">
+                        <div
+                        class="flex flex-col xl:flex-row items-center gap-[30px]"
+                        >
+                        <!-- img -->
+                        <div class="flex-1">
+                            <img src="../assets/img/team/doctor-2.png" alt="" />
+                        </div>
+                        <!-- info -->
+                        <div class="flex-1 flex flex-col">
+                            <!-- name -->
+                            <h4 class="h4 mb-[10px]">Asif</h4>
+                            <!-- job -->
+                            <div
+                            class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
+                            >
+                            Manager / Lead Pharmacy Technician
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <!-- slide 2 -->
+                <div class="swiper-slide">
+                    <div class="flex flex-col md:flex-row gap-9">
+                    <!-- item -->
+                    <div class="flex-1 flex flex-col xl:flex-row">
+                        <div
+                        class="flex flex-col xl:flex-row items-center gap-[30px]"
+                        >
+                        <!-- img -->
+                        <div class="flex-1">
+                            <img src="../assets/img/team/doctor-1.png" alt="" />
+                        </div>
+                        <!-- info -->
+                        <div class="flex-1 flex flex-col">
+                            <!-- name -->
+                            <h4 class="h4 mb-[10px]">Ranu</h4>
+                            <!-- job -->
+                            <div
+                            class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
+                            >
+                            Pharmacy Technician
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <!-- item -->
+                    <div class="flex-1 flex flex-col xl:flex-row">
+                        <div
+                        class="flex flex-col xl:flex-row items-center gap-[30px]"
+                        >
+                        <!-- img -->
+                        <div class="flex-1">
+                            <img src="../assets/img/team/doctor-2.png" alt="" />
+                        </div>
+                        <!-- info -->
+                        <div class="flex-1 flex flex-col">
+                            <!-- name -->
+                            <h4 class="h4 mb-[10px]">Thanem</h4>
+                            <!-- job -->
+                            <div
+                            class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
+                            >
+                            Pharmacy Technician
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- swiper pagination -->
+                <div class="swiper-pagination"></div>
+
+            </div>
+            </div>
+        </section>
+        <!-- end team -->
+        <!-- team -->
+        <section class="team section">
+            <div class="container mx-auto">
+            <!-- title -->
+            <h2 class="team__title h2 mb-[50px] text-center xl:text-left">
+                Front-End Staff
+            </h2>
+            <!-- slider -->
+            <div class="team__slider swiper min-h-[400px]">
+                <!-- additional required wrapper -->
+                <div class="swiper-wrapper">
+                <!-- slide 1 -->
+                <div class="swiper-slide">
+                    <div class="flex flex-col md:flex-row gap-9">
+                    <!-- item -->
+                    <div class="flex-1 flex flex-col xl:flex-row">
+                        <div
+                        class="flex flex-col xl:flex-row items-center gap-[30px]"
+                        >
+                        <!-- img -->
+                        <div class="flex-1">
+                            <img src="../assets/img/team/doctor-1.png" alt="" />
+                        </div>
+                        <!-- info -->
+                        <div class="flex-1 flex flex-col">
+                            <!-- name -->
+                            <h4 class="h4 mb-[10px]">Monzur</h4>
+                            <!-- job -->
+                            <div
+                            class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
+                            >
+                            Front-End Manager
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <!-- item -->
+                    <div class="flex-1 flex flex-col xl:flex-row">
+                        <div
+                        class="flex flex-col xl:flex-row items-center gap-[30px]"
+                        >
+                        <!-- img -->
+                        <div class="flex-1">
+                            <img src="../assets/img/team/doctor-2.png" alt="" />
+                        </div>
+                        <!-- info -->
+                        <div class="flex-1 flex flex-col">
+                            <!-- name -->
+                            <h4 class="h4 mb-[10px]">Tajwar</h4>
+                            <!-- job -->
+                            <div
+                            class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
+                            >
+                            Front-End Employee
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <!-- slide 2 -->
+                <div class="swiper-slide">
+                    <div class="flex flex-col md:flex-row gap-9">
+                    <!-- item -->
+                    <div class="flex-1 flex flex-col xl:flex-row">
+                        <div
+                        class="flex flex-col xl:flex-row items-center gap-[30px]"
+                        >
+                        <!-- img -->
+                        <div class="flex-1">
+                            <img src="../assets/img/team/doctor-1.png" alt="" />
+                        </div>
+                        <!-- info -->
+                        <div class="flex-1 flex flex-col">
+                            <!-- name -->
+                            <h4 class="h4 mb-[10px]">Kamrul</h4>
+                            <!-- job -->
+                            <div
+                            class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
+                            >
+                            Front-End Employee
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <!-- item -->
+                    <div class="flex-1 flex flex-col xl:flex-row">
+                        <div
+                        class="flex flex-col xl:flex-row items-center gap-[30px]"
+                        >
+                        <!-- img -->
+                        <div class="flex-1">
+                            <img src="../assets/img/team/doctor-2.png" alt="" />
+                        </div>
+                        <!-- info -->
+                        <div class="flex-1 flex flex-col">
+                            <!-- name -->
+                            <h4 class="h4 mb-[10px]">Reja</h4>
+                            <!-- job -->
+                            <div
+                            class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
+                            >
+                            Front-End Employee
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </section>
+        <!-- end team -->
 
         <div id="footer"></div>
+         <!-- SCRIPTS -->
+        <!-- swiper -->
+        <script src="../js/swiper-bundle.min.js"></script>
+        <!-- scroll reveal -->
+        <script src="../js/scrollreveal.min.js"></script>
+        <!-- main -->
+        <script src="../js/main.js"></script>
 
         <!-- temp div -->
         <!-- <div class="h-[4000px]"></div> -->
