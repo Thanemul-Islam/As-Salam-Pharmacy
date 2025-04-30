@@ -18,14 +18,26 @@ closeBtn.addEventListener('click', () => {
 });
 
 // swiper
-const swiper = new Swiper('.swiper', {
+const team1Swiper = new Swiper('.team1', {
   loop: true,
-
   pagination: {
-    el: '.swiper-pagination',
+    el: '.team1 .swiper-pagination',
     clickable: true,
   },
+  slidesPerView: 1,
+  spaceBetween: 30,
 });
+
+const team2Swiper = new Swiper('.team2', {
+  loop: true,
+  pagination: {
+    el: '.team2 .swiper-pagination',
+    clickable: true,
+  },
+  slidesPerView: 1,
+  spaceBetween: 30,
+});
+
 
 // faq
 const faqItems = document.querySelectorAll('.faq__item');
