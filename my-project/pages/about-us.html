@@ -4,6 +4,7 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>As-Salam About</title>
+        <link rel="icon" type="image/x-icon" href="../assets/img/header/as-salam.png"/>
         <!-- css -->
         <link rel="stylesheet" href="../dist/output.css" />
         <!-- icons -->
@@ -35,6 +36,30 @@
         loadComponent('header', '../header.html');
         loadComponent('footer', '../footer.html');
         </script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+              new Swiper('.team1', {
+                loop: true,
+                slidesPerView: 1,
+                spaceBetween: 30,
+                pagination: {
+                  el: '.team1-pagination',
+                  clickable: true,
+                },
+              });
+          
+              new Swiper('.team2', {
+                loop: true,
+                slidesPerView: 1,
+                spaceBetween: 30,
+                pagination: {
+                  el: '.team2-pagination',
+                  clickable: true,
+                },
+              });
+            });
+          </script>
+          
         <div id="header"></div> 
         <section class="hero bg-[#d6d6d4] py-12 xl:pt-12 xl:pb-0 overflow-hidden">
             <div class="container mx-auto h-full px-8 md:px-16 lg:px-24 xl:px-32 flex flex-col items-center text-center">
@@ -222,7 +247,6 @@
                 </div>
                 <!-- swiper pagination -->
                 <div class="swiper-pagination team1-pagination"></div>
-
             </div>
             </div>
         </section>
