@@ -457,10 +457,20 @@
   }
 
   /* ---------- DOM ---------- */
+  // Positioning lives here too, so the button always floats over the page even if the stylesheet is stale or slow.
+  var crit = document.createElement("style");
+  crit.textContent =
+    ".chat-launch{position:fixed;right:1.4rem;bottom:1.4rem;z-index:1990}" +
+    ".chat{position:fixed;right:1.4rem;bottom:1.4rem;z-index:2000}" +
+    ".chat[hidden],.chat-backdrop[hidden]{display:none}" +
+    ".chat-backdrop{position:fixed;inset:0;z-index:1995}";
+  document.head.appendChild(crit);
+
   var root = document.createElement("div");
   root.className = "chat-root";
   root.setAttribute("data-no-i18n", "");
   root.innerHTML =
+    '<div class="chat-backdrop" id="chatBackdrop" hidden></div>' +
     '<button class="chat-launch" id="chatLaunch" type="button" aria-expanded="false" aria-controls="chatPanel">' +
     '<i class="ri-chat-smile-3-fill"></i><span class="chat-launch-t"></span></button>' +
     '<section class="chat" id="chatPanel" role="dialog" aria-labelledby="chatTitle" hidden>' +
@@ -600,6 +610,9 @@
     state.open = open;
     save();
     panel.hidden = !open;
+    $("chatBackdrop").hidden = !open;
+    // on phones the open chat behaves like a full overlay: the page behind it doesn't scroll
+    document.body.classList.toggle("chat-open", open);
     root.classList.toggle("open", open);
     launch.setAttribute("aria-expanded", String(open));
     if (open) {
@@ -613,6 +626,9 @@
     }
   }
 
+  $("chatBackdrop").addEventListener("click", function () {
+    setOpen(false);
+  });
   launch.addEventListener("click", function () {
     setOpen(!state.open);
   });
