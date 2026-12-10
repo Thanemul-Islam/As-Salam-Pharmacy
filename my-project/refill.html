@@ -1,142 +1,69 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>As-Salam Refill</title>
-        <link rel="icon" type="image/x-icon" href="/assets/img/header/as-salam.png">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Refill Medication — As-Salam Pharmacy</title>
+    <meta name="description" content="Request a prescription refill online from As-Salam Pharmacy and we will notify you when it is ready for pickup." />
+    <meta name="theme-color" content="#0d2444" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="assets/img/favicon-64.png" />
+    <link rel="apple-touch-icon" href="assets/img/logo-256.png" />
+    <script>document.documentElement.classList.add("js");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="refill">
+    <div id="header"></div>
 
-        <!-- css -->
-        <link rel="stylesheet" href="/dist/output.css" />
-        <!-- icons -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.min.css" />
-        <!-- google fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
-        <!-- swiper css -->
-        <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
-    </head>
-    <body class="bg-[#d6d6d4]">
-        <script>
-        // Function to load external HTML into an element
-        function loadComponent(elementId, filePath) {
-            fetch(filePath)
-                .then(response => response.text())
-                .then(data => document.getElementById(elementId).innerHTML = data)
-                .catch(error => console.error('Error loading component:', error));
-        }
+    <section class="page-hero on-dark">
+      <span class="orb teal"></span>
+      <span class="orb gold"></span>
+      <span class="cap" style="--x: 8%; --y: 60%; --r: -28deg; --s: 1.1"></span>
+      <span class="cap teal" style="--x: 84%; --y: 30%; --r: 35deg; --s: 0.9; --d: -3s"></span>
+      <span class="cap" style="--x: 70%; --y: 78%; --r: 18deg; --s: 0.7; --d: -5s"></span>
+      <div class="wrap">
+        <div class="crumbs" data-reveal><a href="index.html">Home</a><i class="ri-arrow-right-s-line"></i><span>Refill Medication</span></div>
+        <h1 class="h-xl" data-split>Refill your <em>medications.</em></h1>
+        <p class="lead" data-reveal style="--i: 3">Request a refill online and we'll notify you when it's ready for pickup. Please make sure your details are accurate.</p>
+      </div>
+      <div class="curve"></div>
+    </section>
 
-        // Load the header and footer
-        loadComponent('header', '../header.html');
-        loadComponent('footer', '../footer.html');
-        </script>
-        <div id="header"></div> 
-        <section class="container mx-auto py-12 px-6">
-            <h1 class="h1 mb-6 justify-center text-center">Refill Your Medications</h1>
-            <p class="text-center text-gray-600 mb-8">
-                Request a refill online and we'll notify you when it's ready for pickup. Please ensure your details are accurate.
-            </p>
-        
-            <div class="container mx-auto">
-                <!-- form -->
-                <form id="refillForm" class="appointment__form flex flex-col gap-y-5">
-                  
-                  <!-- Full Name Input -->
-                  <div class="flex flex-col gap-2">
-                    <h2 class="text-2xl font-semibold text-gray-700">Full Name</h2>
-                    <input type="text" name="entry.211421422" class="input" placeholder="Enter your full name" required />
-                  </div>
-        
-                  <!-- Phone Number Input -->
-                  <div class="flex flex-col gap-2">
-                    <h2 class="text-2xl font-semibold text-gray-700">Phone Number</h2>
-                    <input type="text" name="entry.1492344918" class="input" placeholder="Enter your phone number" required />
-                  </div>
-        
-                  <!-- Date Input (for Birthday) -->
-                  <div class="flex flex-col gap-2">
-                    <h2 class="text-2xl font-semibold text-gray-700">Date of Birth</h2>
-                    <input class="input" type="date" name="entry.1288867141" required />
-                  </div>
-                  
-                  <!-- Refills Option (Automatic or Manual) -->
-                  <div class="flex flex-col gap-2">
-                    <h2 class="text-2xl font-semibold text-gray-700">Refill Option</h2>
-                    <div class="select relative flex items-center">
-                      <div class="absolute right-4">
-                        <i class="ri-arrow-down-s-line text-[26px] text-primary"></i>
-                      </div>
-                      <select name="entry.165663569" class="appearance-none outline-none h-full w-full bg-transparent px-4" required>
-                        <option value="" disabled selected>Select Refill Option</option>
-                        <option value="Automatic Refill">Automatic Refill</option>
-                        <option value="Manual Refill">Manual Refill</option>
-                      </select>
-                    </div>
-                  </div>
-        
-                  <!-- Message Input -->
-                  <div class="flex flex-col gap-2">
-                    <h2 class="text-2xl font-semibold text-gray-700">Medications</h2>
-                    <input type="text" name="entry.935030306" class="input" placeholder="Add List of Medications or Write 'All Refills'" required />
-                  </div>
-        
-                  <!-- Privacy Consent Checkbox -->
-                  <div class="flex items-center gap-2">
-                      <input type="checkbox" id="consent" required />
-                      <label for="consent" class="text-sm text-gray-700 ml-2">
-                        I consent to the collection and processing of my personal data according to the privacy policy.
-                      </label>
-                  </div>
-                    <!-- Hidden Input for Date & Time -->
-                  <input type="hidden" name="entry.421753319" id="timestamp" />
-                  <!-- Submit Button -->
-                  <button class="btn btn-lg btn-accent self-start" type="submit">
-                    Send Refill Request
-                  </button>
-        
-                  <!-- Success Message -->
-                  <p id="successMessage" class="text-green-600 mt-4 hidden">Your refill request has been submitted successfully!</p>
-        
-                </form>
+    <section class="section" style="padding-top: 1rem">
+      <div class="wrap">
+        <div class="form-card" data-reveal>
+          <form class="form" id="refillForm">
+            <div class="field"><input type="text" id="r-name" name="entry.211421422" placeholder=" " required autocomplete="name" /><label for="r-name">Full name</label></div>
+            <div class="form-row">
+              <div class="field"><input type="tel" id="r-phone" name="entry.1492344918" placeholder=" " required autocomplete="tel" /><label for="r-phone">Phone number</label></div>
+              <div class="field"><input type="date" id="r-dob" name="entry.1288867141" required /><label for="r-dob">Date of birth</label></div>
             </div>
-        </section>
-        
-        <script>
-            document.getElementById("refillForm").addEventListener("submit", function (event) {
-                event.preventDefault(); // Prevent default form submission
-          
-                // Capture the current date and time
-                let now = new Date();
-                let formattedDateTime = now.toLocaleString(); // Example: "2/17/2025, 10:45 AM"
-                document.getElementById("timestamp").value = formattedDateTime; // Set hidden input value
-          
-                let formData = new FormData(this);
-                let googleFormURL = "https://docs.google.com/forms/d/e/1FAIpQLScoRIHA8pobhH-7LjHTM_7QyZr3bgoax81dIDTgTY4LdJeIUQ/formResponse";
-          
-                fetch(googleFormURL, {
-                    method: "POST",
-                    mode: "no-cors",
-                    body: formData,
-                }).then(() => {
-                    document.getElementById("successMessage").classList.remove("hidden"); // Show success message
-                    document.getElementById("refillForm").reset(); // Reset form fields
-                }).catch((error) => console.error("Error submitting form:", error));
-            });
-          </script>
-        
-        
-        
+            <div class="field">
+              <select id="r-opt" name="entry.165663569" required>
+                <option value="" disabled selected></option>
+                <option value="Automatic Refill">Automatic Refill</option>
+                <option value="Manual Refill">Manual Refill</option>
+              </select>
+              <label for="r-opt">Refill option</label>
+            </div>
+            <div class="field"><textarea id="r-meds" name="entry.935030306" placeholder=" " required></textarea><label for="r-meds">Medications — list them, or write “All Refills”</label></div>
+            <label class="consent"><input type="checkbox" required /><span>I consent to the collection and processing of my personal data according to the privacy policy.</span></label>
+            <input type="hidden" name="entry.421753319" id="timestamp" />
+            <button class="btn btn-gold" type="submit" style="justify-self: start"><i class="ri-send-plane-fill"></i>Send refill request</button>
+            <div class="form-note" id="successMessage"><i class="ri-checkbox-circle-fill"></i>Your refill request has been submitted successfully! We’ll notify you when it’s ready.</div>
+          </form>
+        </div>
+        <p class="center" style="margin-top: 2rem; color: var(--muted)" data-reveal>
+          Prefer to talk? Call us at <a href="tel:+17182910717" style="color: var(--teal-600); font-weight: 700">(718) 291-0717</a>.
+        </p>
+      </div>
+    </section>
 
-        <div id="footer"></div>
-        <!-- SCRIPTS -->
-        <!-- swiper -->
-        <script src="/js/swiper-bundle.min.js"></script>
-        <!-- scroll reveal -->
-        <script src="/js/scrollreveal.min.js"></script>
-        <!-- main -->
-        <script src="/js/main.js"></script>
-        <!-- temp div -->
-        <!-- <div class="h-[4000px]"></div> -->
-    </body>
+    <div id="footer"></div>
+    <script src="js/main.js"></script>
+  </body>
 </html>

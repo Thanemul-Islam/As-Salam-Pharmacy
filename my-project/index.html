@@ -3,801 +3,401 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>As-Salam Pharmacy</title>
-    <link rel="icon" type="image/x-icon" href="/assets/img/header/as-salam.png">
-    <!-- css -->
-    <link rel="stylesheet" href="/dist/output.css" />
-    <!-- icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.min.css"
-    />
-    <!-- google fonts -->
+    <title>As-Salam Pharmacy — Your Trusted Neighborhood Pharmacy in Jamaica, NY</title>
+    <meta name="description" content="As-Salam Pharmacy Inc. in Jamaica, NY — prescriptions, refills, vaccinations, halal vitamins, multilingual care and more." />
+    <meta name="theme-color" content="#0d2444" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="assets/img/favicon-64.png" />
+    <link rel="apple-touch-icon" href="assets/img/logo-256.png" />
+    <script>document.documentElement.classList.add("js");</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-      rel="stylesheet"
-    />
-    <!-- swiper css -->
-    <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body class="bg-[#d6d6d4]">
-    <script>
-      // Function to load external HTML into an element
-      function loadComponent(elementId, filePath) {
-          fetch(filePath)
-              .then(response => response.text())
-              .then(data => document.getElementById(elementId).innerHTML = data)
-              .catch(error => console.error('Error loading component:', error));
-      }
+  <body data-page="home">
+    <div id="header"></div>
 
-      // Load the header and footer
-      loadComponent('header', '../header.html');
-      loadComponent('footer', '../footer.html');
-    </script>
-    <div id="header"></div> 
-    <!-- hero -->
-    <section class="hero bg-[#d6d6d4] py-12 xl:pt-12 xl:pb-0 overflow-hidden">
-      <div class="container mx-auto h-full">
-        <!-- text & img -->
-        <div
-          class="flex flex-col xl:flex-row items-center justify-between h-full"
-        >
-          <!-- text -->
-          <div class="hero__text xl:w-[48%] text-center xl:text-left">
-            <!-- badge -->
-            <div
-              class="flex items-center bg-white py-[10px] px-[20px] w-max gap-x-2 mb-[26px] rounded-full mx-auto xl:mx-0"
-            >
-              <!-- badge icon -->
-              <i class="ri-heart-pulse-line text-2xl text-accent"></i>
-              <div
-                class="uppercase text-base font-medium text-[#9ab4b7] tracking-[2.24px]"
-              >
-                Live your life
-              </div>
-            </div>
-            <!-- title -->
-            <h1 class="h1 mb-6">We care about your health</h1>
-            <!-- desc -->
-            <p class="mb-[42px] md:max-w-xl">
-              At As-Salam Pharmacy, we’re more than just a pharmacy—we’re your trusted health partner. From prescription fulfillment to wellness counseling and specialized health services, our team is here to support your well-being. Your health is our priority, and we’re always ready to help with expert care and personalized service.
-            </p>
-            <!-- btn -->
-            <div class="relative inline-block">
-              <button onclick="toggleDropdown()" class="btn btn-lg btn-accent mx-auto xl:mx-0">
-                Contact Us
-              </button>
-              <div id="contactDropdown" class="absolute hidden top-0 left-full ml-2 bg-white border rounded-md shadow-lg w-40">
-                <a href="tel:+7182910717" class="block px-4 py-2 hover:bg-gray-200">📞 Call Us</a>
-                <a href="mailto:assalamrxstore@gmail.com" class="block px-4 py-2 hover:bg-gray-200">📧 Email Us</a>
-              </div>
-            </div>
+    <!-- ================= HERO ================= -->
+    <section class="hero on-dark">
+      <span class="orb teal"></span>
+      <span class="orb gold"></span>
+      <span class="cap" style="--x: 6%; --y: 22%; --r: -28deg; --s: 1.1; --d: 0s"></span>
+      <span class="cap teal" style="--x: 44%; --y: 12%; --r: 35deg; --s: 0.8; --d: -3s"></span>
+      <span class="cap" style="--x: 48%; --y: 78%; --r: 18deg; --s: 0.9; --d: -5s"></span>
+      <span class="cap teal" style="--x: 92%; --y: 20%; --r: -40deg; --s: 1.2; --d: -2s"></span>
+      <span class="cap" style="--x: 86%; --y: 82%; --r: 50deg; --s: 0.7; --d: -6s"></span>
+
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-badge" data-reveal>
+            <span class="pill-ico"><i class="ri-heart-pulse-line"></i></span>
+            Your neighborhood pharmacy in Jamaica, NY
           </div>
-          <!-- image -->
-          <div class="hero__img hidden xl:flex max-w-[814px] self-end">
-            <img src="/assets/img/hero/img.png" alt="" />
+          <h1 class="h-xl" data-split>We care about your <em>health</em> like it’s our own.</h1>
+          <p class="lead" data-reveal style="--i: 3">
+            At As-Salam Pharmacy, we’re more than just a pharmacy — we’re your trusted health partner. From prescription
+            fulfillment to wellness counseling and specialized health services, our team is here to support your
+            well-being.
+          </p>
+          <div class="btn-row" data-reveal style="--i: 4">
+            <a class="btn btn-gold" href="refill.html"><i class="ri-capsule-fill"></i>Refill Medication</a>
+            <a class="btn btn-ghost" href="tel:+17182910717"><i class="ri-phone-fill"></i>Call (718) 291-0717</a>
           </div>
+          <div class="hero-trust" data-reveal style="--i: 5">
+            <span><i class="ri-shield-check-fill"></i><b>Medicaid</b>, <b>Medicare</b> &amp; <b>CVS Caremark</b> accepted</span>
+            <span><i class="ri-translate-2"></i>English · বাংলা · اردو · हिन्दी</span>
+          </div>
+        </div>
+
+        <div class="stage" data-reveal="zoom" style="--i: 2">
+          <div class="stage-inner">
+            <div class="stage-glow"></div>
+            <div class="ring r1"></div>
+            <div class="ring r2"></div>
+            <img class="emblem" src="assets/img/logo.png" alt="As-Salam Pharmacy Inc. emblem" width="520" height="520" />
+            <div class="chip c1"><i class="ri-capsule-fill"></i>Prescriptions</div>
+            <div class="chip c2"><i class="ri-syringe-fill"></i>Vaccinations</div>
+            <div class="chip c3"><i class="ri-leaf-fill"></i>Halal Vitamins</div>
+          </div>
+        </div>
+      </div>
+      <div class="curve"></div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="stats">
+      <div class="wrap stats-grid" data-stagger>
+        <div class="stat">
+          <div class="stat-num" data-count="5120" data-suffix="+">0</div>
+          <div class="stat-label">Happy Patients</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="10" data-suffix="+">0</div>
+          <div class="stat-label">Pharmacists</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="15" data-suffix="+">0</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="7">0</div>
+          <div class="stat-label">Days a Week, Open</div>
         </div>
       </div>
     </section>
-    <!-- end hero -->
-    <script>
-      function toggleDropdown() {
-        document.getElementById("contactDropdown").classList.toggle("hidden");
-      }
-    </script>
-    <!-- stats -->
-    <section class="stats section">
-      <div class="container mx-auto">
-        <!-- wrapper -->
-        <div class="flex flex-col xl:flex-row gap-y-6 justify-between">
-          <!-- item -->
-          <div
-            class="stats__item flex-1 xl:border-r flex flex-col items-center"
-          >
-            <div
-              class="text-4xl xl:text-[64px] font-semibold text-accent-tertiary xl:mb-2"
-            >
-              +5120
-            </div>
-            <div>Happy Patients</div>
-          </div>
-          <!-- item -->
-          <div
-            class="stats__item flex-1 xl:border-r flex flex-col items-center"
-          >
-            <div
-              class="text-4xl xl:text-[64px] font-semibold text-accent-tertiary xl:mb-2"
-            >
-              +10
-            </div>
-            <div>Pharmacists</div>
-          </div>
-          <!-- item -->
-          <div class="stats__item flex-1 flex flex-col items-center">
-            <div
-              class="text-4xl xl:text-[64px] font-semibold text-accent-tertiary xl:mb-2"
-            >
-              +15
-            </div>
-            <div>Years Experience</div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- end stats -->
 
-    <!-- services -->
-    <section class="services">
-      <!-- bg -->
-      <div
-        class="bg-accent bg-cover bg-no-repeat max-w-[1466px] mx-4 xl:mx-auto rounded-[20px] xl:pt-[70px] px-6 xl:px-0 relative h-[368px] flex items-center xl:items-start -z-10"
-      >
-        <div class="container mx-auto">
-          <!-- text -->
-          <div
-            class="services__top flex items-center flex-col xl:flex-row xl:mb-[60px]"
-          >
-            <h2
-              class="h2 text-white flex-1 mb-4 xl:mb-0 text-center xl:text-left"
-            >
-              Our best services for your solution
-            </h2>
-            <p
-              class="text-white flex-1 text-center xl:text-left max-w-2xl xl:max-w-none"
-            >
-            From healthcare to your everyday essentials, we are here to make your life easier. Whether you need prescriptions, wellness products, or daily necessities, we’ve got you covered. Click the button below to explore all our services!
-            </p>
-          </div>
-        </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Prescriptions</span><span>Vaccinations</span><span>Med Synchronization</span><span>Halal Vitamins</span><span>Bengali Grocery</span><span>DMV Vision Tests</span><span>Money Transfer</span><span>Printing &amp; Fax</span><span>OTC Network Cards</span>
       </div>
-      <!-- grid container -->
-      <div class="container mx-auto mt-8 xl:-mt-[144px]">
-        <!-- grid -->
-        <div class="grid xl:grid-cols-4 gap-5 px-8 xl:px-0">
-          <!-- grid item -->
-          <a href="services.html"
-            class="services__item bg-white p-[30px] rounded-[10px] shadow-custom2 min-h-[288px] flex flex-col items-center text-center transform transition-all duration-300 ease-in-out hover:scale-95 hover:shadow-xl hover:shadow-[#597b60]"
-          >
-            <!-- grid item icon -->
-            <div class="mb-[15px]">
-              <img src="/assets/icons/services/pharmacist.svg" alt="" height="100" width="100"/>
-            </div>
-            <!-- grid item title -->
-            <h3 class="h3 mb-[10px]">Patient Counseling</h3>
-            <!-- grid item description -->
-            <p class="font-light leading-normal max-w-[300px]">
-              We provide personalized guidance to help you understand and follow your medications and treatment plans for better health outcomes.            </p>
+    </div>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head center" data-reveal>
+          <span class="eyebrow">Our services</span>
+          <h2 class="h-lg">Everything you need, <em>under one roof.</em></h2>
+          <p class="lead">
+            From healthcare to your everyday essentials, we’re here to make your life easier — prescriptions, wellness
+            products, and daily necessities, all in one place.
+          </p>
+        </div>
+
+        <div class="grid cols-4" data-stagger>
+          <a class="card" href="services.html">
+            <span class="ico"><i class="ri-user-heart-line"></i></span>
+            <h3>Patient Counseling</h3>
+            <p>Personalized guidance to help you understand and follow your medications and treatment plans for better health outcomes.</p>
+            <span class="card-link">Learn more <i class="ri-arrow-right-line"></i></span>
           </a>
-          <!-- grid item -->
-          <a href="services.html"
-            class="services__item bg-white p-[30px] rounded-[10px] shadow-custom2 min-h-[288px] flex flex-col items-center text-center transform transition-all duration-300 ease-in-out hover:scale-95 hover:shadow-xl hover:shadow-[#597b60]"
-            >
-            <!-- grid item icon -->
-            <div class="mb-[15px]">
-              <img src="/assets/icons/services/medicine.svg" alt="" height="100" width="100"/>
-            </div>
-            <!-- grid item title -->
-            <h3 class="h3 mb-[10px]">Med Synchronization</h3>
-            <!-- grid item description -->
-            <p class="font-light leading-normal max-w-[300px]">
-              We synchronize your medication refills, ensuring you receive all your medications at the same time each month for easier management.
-            </p>
+          <a class="card" href="services.html">
+            <span class="ico teal"><i class="ri-loop-left-line"></i></span>
+            <h3>Med Synchronization</h3>
+            <p>We sync your refills so you receive all your medications at the same time each month — far easier to manage.</p>
+            <span class="card-link">Learn more <i class="ri-arrow-right-line"></i></span>
           </a>
-          <!-- grid item -->
-          <a href="services.html"
-            class="services__item bg-white p-[30px] rounded-[10px] shadow-custom2 min-h-[288px] flex flex-col items-center text-center transform transition-all duration-300 ease-in-out hover:scale-95 hover:shadow-xl hover:shadow-[#597b60]"
-            >
-            <!-- grid item icon -->
-            <div class="mb-[15px]">
-              <img src="/assets/icons/services/vaccine.svg" alt="" height="100" width="100" />
-            </div>
-            <!-- grid item title -->
-            <h3 class="h3 mb-[10px]">Vaccinations</h3>
-            <!-- grid item description -->
-            <p class="font-light leading-normal max-w-[300px]">
-              We are working on offering the required vaccinations, including those for Umrah, and will ensure you're up to date with the latest health regulations.</p>
-            </a>
-          <!-- grid item -->
-          <a href="services.html"
-            class="services__item bg-white p-[30px] rounded-[10px] shadow-custom2 min-h-[288px] flex flex-col items-center text-center transform transition-all duration-300 ease-in-out hover:scale-95 hover:shadow-xl hover:shadow-[#597b60]"
-            >
-            <!-- grid item icon -->
-            <div class="mb-[15px]">
-              <img src="/assets/icons/services/store.svg" alt="" height="100" width="100" />
-            </div>
-            <!-- grid item title -->
-            <h3 class="h3 mb-[10px]">Your One-Stop Health & Wellness Store</h3>
-            <!-- grid item description -->
-            <p class="font-light leading-normal max-w-[300px]">
-              We offer a wide variety of health products, household items, and food, all in one convenient location to support your well-being.</p>
-            </a>
+          <a class="card" href="services.html">
+            <span class="ico"><i class="ri-syringe-line"></i></span>
+            <h3>Vaccinations</h3>
+            <p>We’re working on offering the required vaccinations, including those for Umrah, and keeping you up to date.</p>
+            <span class="card-link">Learn more <i class="ri-arrow-right-line"></i></span>
+          </a>
+          <a class="card" href="services.html">
+            <span class="ico teal"><i class="ri-store-2-line"></i></span>
+            <h3>Health &amp; Wellness Store</h3>
+            <p>A wide variety of health products, household items, and food — all in one convenient location.</p>
+            <span class="card-link">Learn more <i class="ri-arrow-right-line"></i></span>
+          </a>
+        </div>
+
+        <div class="center" style="margin-top: 3rem" data-reveal>
+          <a class="btn btn-navy" href="services.html">Explore all services <i class="ri-arrow-right-line"></i></a>
         </div>
       </div>
     </section>
-    <!-- end services -->
 
-    <!-- appointment -->
-    <section class="appointment section">
-      <div class="container mx-auto">
-        <!-- title -->
-        <h2
-          class="appointment__title h2 mb-5 xl:mb-[50px] text-center xl:text-left"
-        >
-          Send Us a Message or Call:
-          <span class="text-accent-tertiary">(+718) 291 0717</span>
-        </h2>
-        <!-- form -->
-        <form class="appointment__form flex flex-col gap-y-5">
-          <!-- select wrapper -->
-          <div class="flex flex-col xl:flex-row gap-5">
-            <!-- select 1 -->
-            <div class="select relative flex items-center">
-              <!-- icon -->
-              <div class="absolute right-4">
-                <i class="ri-arrow-down-s-line text-[26px] text-primary"></i>
-              </div>
-              <!-- select -->
-              <select
-                class="appearance-none outline-none h-full w-full bg-transparent px-4"
-              >
-                <option value="1">Select department</option>
-                <option value="2">Prescriptions</option>
-                <option value="3">Front Staff</option>
-                <option value="4">Other</option>
+    <!-- ================= LANGUAGES ================= -->
+    <section class="section paper">
+      <div class="wrap split">
+        <div class="bubbles" data-reveal="left" aria-hidden="true">
+          <div class="bubble b1"><span lang="bn">আসসালামু আলাইকুম</span><small>Bengali</small></div>
+          <div class="bubble b2"><span lang="ur" dir="rtl">السلام علیکم</span><small>Urdu</small></div>
+          <div class="bubble b3"><span lang="hi">नमस्ते</span><small>Hindi</small></div>
+          <div class="bubble b4"><span>Welcome</span><small>English</small></div>
+        </div>
+        <div data-reveal="right">
+          <span class="eyebrow">Care that understands you</span>
+          <h2 class="h-lg">Healthcare in the language you feel <em>at home</em> in.</h2>
+          <p class="lead" style="margin-top: 1.1rem">
+            Our friendly, patient team speaks Bengali, Urdu, and Hindi — so every question gets a clear answer and every
+            patient feels understood.
+          </p>
+          <ul class="checks">
+            <li><i class="ri-check-line"></i><span><b>Multilingual team.</b> English, Bengali, Urdu and Hindi spoken right at the counter.</span></li>
+            <li><i class="ri-check-line"></i><span><b>Personal attention.</b> We take the time to explain your medications and answer every question.</span></li>
+            <li><i class="ri-check-line"></i><span><b>Made for our community.</b> Halal vitamins, Bengali groceries and services that feel like home.</span></li>
+          </ul>
+          <a class="btn btn-outline" href="about-us.html">Meet our team <i class="ri-arrow-right-line"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REFILL STEPS ================= -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head center" data-reveal>
+          <span class="eyebrow">Refills, simplified</span>
+          <h2 class="h-lg">Three steps to your <em>next refill.</em></h2>
+        </div>
+        <div class="steps" data-stagger>
+          <div class="step">
+            <div class="step-num"><i class="ri-edit-2-line"></i></div>
+            <h3>Request online</h3>
+            <p>Fill out our short refill form with your name, phone, date of birth and medications.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><i class="ri-medicine-bottle-line"></i></div>
+            <h3>We prepare it</h3>
+            <p>Our team processes your prescription promptly and notifies you when it’s ready.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"><i class="ri-hand-heart-line"></i></div>
+            <h3>Pick up &amp; relax</h3>
+            <p>Stop by for pickup — or enroll in auto-refill so you never miss a dose.</p>
+          </div>
+        </div>
+        <div class="center" style="margin-top: 3.5rem" data-reveal>
+          <a class="btn btn-gold" href="refill.html"><i class="ri-capsule-fill"></i>Request a refill <i class="ri-arrow-right-line"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="section testi on-dark">
+      <div class="wrap">
+        <div class="sec-head center" data-reveal>
+          <span class="eyebrow">Kind words</span>
+          <h2 class="h-lg">Loved by the <em>neighborhood.</em></h2>
+        </div>
+        <div class="slider" data-reveal>
+          <div class="slides">
+            <div class="slide">
+              <div class="stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+              <blockquote>
+                “This pharmacy is fantastic! The staff is always friendly and helpful, making sure my prescriptions are
+                filled on time and answering all my questions. Their service is reliable, and I highly recommend them!”
+              </blockquote>
+              <div class="person"><span class="avatar">MI</span><span><b>Md Islam</b><small>Customer</small></span></div>
+            </div>
+            <div class="slide">
+              <div class="stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+              <blockquote>
+                “This pharmacy is amazing! The staff speaks multiple languages, including Bengali, Urdu, and Hindi, which
+                makes communication so much easier. They are always friendly, patient, and ready to help with any
+                questions. It’s great to have a pharmacy that truly understands and cares for the community!”
+              </blockquote>
+              <div class="person"><span class="avatar">OM</span><span><b>Opu Mia</b><small>Customer</small></span></div>
+            </div>
+          </div>
+          <div class="slider-nav">
+            <button class="arrow prev" aria-label="Previous"><i class="ri-arrow-left-line"></i></button>
+            <div class="dots"></div>
+            <button class="arrow next" aria-label="Next"><i class="ri-arrow-right-line"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TEAM ================= -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head center" data-reveal>
+          <span class="eyebrow">Our team</span>
+          <h2 class="h-lg">The faces behind <em>your care.</em></h2>
+        </div>
+        <div class="grid cols-4" data-stagger>
+          <div class="card team-card">
+            <span class="avatar">N</span>
+            <h3>Nazmul (Naz)</h3>
+            <span class="role">Supervising Pharmacist / Owner</span>
+          </div>
+          <div class="card team-card">
+            <span class="avatar">A</span>
+            <h3>Asif</h3>
+            <span class="role">Manager / Lead Pharmacy Technician</span>
+          </div>
+          <div class="card team-card">
+            <span class="avatar">M</span>
+            <h3>Monzur</h3>
+            <span class="role">Front Store Manager</span>
+          </div>
+          <div class="card team-card">
+            <span class="avatar">T</span>
+            <h3>Thanem</h3>
+            <span class="role">Pharmacy Technician</span>
+          </div>
+        </div>
+        <div class="center" style="margin-top: 2.6rem" data-reveal>
+          <a class="btn btn-outline" href="about-us.html">Meet everyone <i class="ri-arrow-right-line"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PLANS ================= -->
+    <section class="section paper" style="padding-block: clamp(3.5rem, 6vw, 5.5rem)">
+      <div class="wrap">
+        <div class="sec-head center" data-reveal style="margin-bottom: 2.4rem">
+          <span class="eyebrow">Plans &amp; partners</span>
+          <h2 class="h-md">We work with the plans you already have.</h2>
+        </div>
+        <div class="plans" data-stagger>
+          <div class="plan"><img src="assets/img/brands/medicaid-trim.png" alt="Medicaid" loading="lazy" /></div>
+          <div class="plan"><img src="assets/img/brands/medicare-trim.png" alt="Medicare" loading="lazy" /></div>
+          <div class="plan"><img src="assets/img/brands/cvs-trim.png" alt="CVS Caremark" loading="lazy" /></div>
+          <div class="plan"><img src="assets/img/brands/noor.png" alt="Noor Natural Wellness" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section">
+      <div class="wrap faq-wrap">
+        <div class="faq-aside" data-reveal="left">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="h-lg">We’ve got <em>answers.</em></h2>
+          <p class="lead" style="margin-top: 1.1rem">Quick answers to the questions we hear most. Don’t see yours? Just ask.</p>
+          <div class="help-card">
+            <h4>Still have a question?</h4>
+            <p>Our pharmacists are happy to help — call or stop by anytime during opening hours.</p>
+            <a class="btn btn-gold btn-sm" href="tel:+17182910717"><i class="ri-phone-fill"></i>(718) 291-0717</a>
+          </div>
+        </div>
+        <div data-reveal="right">
+          <div class="faq-item open">
+            <button class="faq-q" aria-expanded="true">How can I transfer a prescription to your pharmacy?<span class="plus"></span></button>
+            <div class="faq-a"><div><p>Transferring a prescription is easy! Just call or visit us with your current pharmacy’s name and details, and we’ll handle the rest. If needed, we’ll also coordinate with your doctor to ensure a smooth transfer.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Do you accept my insurance plan?<span class="plus"></span></button>
+            <div class="faq-a"><div><p>Yes! We accept Medicaid, Medicare, CVS Caremark (including Metropolus, Affinity, Healthfirst, Fidelis, Blue Cross Blue Shield, and more), as well as most private insurance plans. Feel free to contact us to confirm coverage!</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Do you offer home delivery for prescriptions?<span class="plus"></span></button>
+            <div class="faq-a"><div><p>Yes! During our opening hours, we offer walking-distance delivery for emergencies. For after-hours needs, we also provide delivery to ensure you get your medications when you need them. Please call us to confirm if delivery is available for your location.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Can I get my medication refilled online?<span class="plus"></span></button>
+            <div class="faq-a"><div>
+              <p>Yes! At As-Salam Pharmacy, you can conveniently request medication refills online. Simply use our website’s <a href="refill.html" style="color: var(--teal-600); font-weight: 700">refill request feature</a>, and our team will process your prescription promptly.</p>
+              <p>For added convenience, we also offer an auto-refill program to ensure you never miss a dose. Enroll today, and we’ll automatically refill your prescriptions when they’re due! If you have any questions, feel free to reach out to us.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ARTICLES ================= -->
+    <section class="section paper">
+      <div class="wrap">
+        <div class="sec-head center" data-reveal>
+          <span class="eyebrow">Patient education</span>
+          <h2 class="h-lg">Learn something <em>healthy</em> today.</h2>
+        </div>
+        <div class="grid cols-3" data-stagger>
+          <a class="card article" href="https://www.health.harvard.edu/topics/cholesterol" target="_blank" rel="noopener">
+            <div class="thumb"><img src="assets/img/newsletter/cholestorol.jpeg" alt="" loading="lazy" /><span class="tag">Medicine</span></div>
+            <div class="body">
+              <time>Apr 29, 2022</time>
+              <h3>Cholesterol</h3>
+              <p>Cholesterol isn't entirely the health villain it's made out to be, its name darkly linked to heart attack, stroke, and other types of cardiovascular disease. Our bodies need cholesterol…</p>
+              <span class="card-link">Read more <i class="ri-arrow-right-up-line"></i></span>
+            </div>
+          </a>
+          <a class="card article" href="https://www.health.harvard.edu/blog/healthy-lifestyle-5-keys-to-a-longer-life-2018070514186" target="_blank" rel="noopener">
+            <div class="thumb"><img src="assets/img/newsletter/harvard-lifestyle.jpeg" alt="" loading="lazy" /><span class="tag">Lifestyle</span></div>
+            <div class="body">
+              <time>March 25, 2023</time>
+              <h3>Healthy lifestyle: 5 keys to a longer life</h3>
+              <p>How is it that the United States spends the most money on healthcare, and yet still has one of the lowest life expectancies of all developed nations?</p>
+              <span class="card-link">Read more <i class="ri-arrow-right-up-line"></i></span>
+            </div>
+          </a>
+          <a class="card article" href="https://www.helpguide.org/wellness/nutrition/healthy-diet" target="_blank" rel="noopener">
+            <div class="thumb"><img src="assets/img/newsletter/Healthy-Eating-2.webp" alt="" loading="lazy" /><span class="tag">Food</span></div>
+            <div class="body">
+              <time>Jan 16, 2025</time>
+              <h3>Healthy Nutrition</h3>
+              <p>Confused by all the conflicting nutrition advice out there? These simple tips can help you enjoy healthy foods and create a well-balanced diet that improves how you think and feel.</p>
+              <span class="card-link">Read more <i class="ri-arrow-right-up-line"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="center" style="margin-top: 3rem" data-reveal>
+          <a class="btn btn-navy" href="patient.html">All articles <i class="ri-arrow-right-line"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section" id="contact" style="padding-bottom: clamp(2.5rem, 4vw, 4rem)">
+      <div class="wrap">
+        <div class="contact-grid" data-reveal>
+          <div class="contact-info">
+            <span class="eyebrow light">Get in touch</span>
+            <h2>Send us a message or call.</h2>
+            <p>We’re a short walk from you on Hillside Avenue. Questions about a prescription? We’d love to help.</p>
+            <ul class="contact-list">
+              <li><span class="ci"><i class="ri-phone-fill"></i></span><span><small>Call us</small><a href="tel:+17182910717">(718) 291-0717</a></span></li>
+              <li><span class="ci"><i class="ri-mail-fill"></i></span><span><small>Email</small><a href="mailto:assalamrxstore@gmail.com">assalamrxstore@gmail.com</a></span></li>
+              <li><span class="ci"><i class="ri-map-pin-2-fill"></i></span><span><small>Visit</small><a href="https://www.google.com/maps/dir//147-26+Hillside+Ave.,+Jamaica,+NY+11435" target="_blank" rel="noopener">147-26 Hillside Ave, Jamaica, NY 11435</a></span></li>
+            </ul>
+          </div>
+          <form class="form" id="contactForm">
+            <div class="field">
+              <select name="dept" id="dept" required>
+                <option value="" disabled selected></option>
+                <option>Prescriptions</option>
+                <option>Front Staff</option>
+                <option>Other</option>
               </select>
+              <label for="dept">Select department</label>
             </div>
-            <!-- select 2 -->
-          </div>
-          <!-- input wrapper -->
-          <div class="flex flex-col xl:flex-row gap-5">
-            <input type="text" class="input" placeholder="Full Name" />
-            <input type="text" class="input" placeholder="Phone Number" />
-          </div>
-          <!-- input wrapper -->
-          <div class="flex flex-col xl:flex-row gap-5">
-            <input class="input" type="date" />
-            <input class="input" type="time" />
-          </div>
-          <div class="flex flex-col xl:flex-row gap-5">
-            <input type="text" class="input" placeholder="Message" />
-          </div>
-          <!-- btn -->
-          <button class="btn btn-lg btn-accent self-start" type="submit">
-            Send Message
-          </button>
-        </form>
-      </div>
-    </section>
-    <!-- end appointment -->
-
-    <!-- testimonials -->
-    <section
-      class="testimonial bg-testimonials bg-cover bg-right bg-no-repeat py-12 xl:min-h-[595px] xl:py-0"
-    >
-      <div class="testimonial__constainer container mx-auto">
-        <div class="flex flex-col items-center gap-x-14 xl:flex-row">
-          <!-- img -->
-          <div class="hidden xl:flex">
-            <img src="/assets/img/testimonials/img.png" alt="" />
-          </div>
-          <!-- slider -->
-          <div class="max-w-[98%] xl:max-w-[710px]">
-            <!-- slider main container -->
-            <div class="swiper h-[400px]">
-              <!-- additional required wrapper -->
-              <div class="swiper-wrapper">
-                <!-- slide 1 -->
-                <div class="swiper-slide">
-                  <div class="h-full flex flex-col justify-center items-start">
-                    <div class="max-w-[680px] mx-auto text-center xl:text-left">
-                      <!-- message -->
-                      <p
-                        class="font-light relative text-[22px] text-[#4c5354] leading-[190%] text-center xl:text-left before:bg-quoteLeft before:bg-contain before:bg-bottom before:inline-block before:top-0 before:w-10 before:h-10 before:bg-no-repeat after:bg-quoteRight after:bg-contain after:bg-bottom after:inline-block after:top-0 after:w-10 after:h-10 after:bg-no-repeat mb-7"
-                      >
-                        <span class="mx-2 relative z-10"
-                          >This pharmacy is fantastic! The staff is always friendly and helpful, making sure my prescriptions are filled on time and answering all my questions. Their service is reliable, and I highly recommend them!
-                        </span>
-                      </p>
-                      <!-- name -->
-                      <div class="text-[26px] text-[#4c5354] font-semibold">
-                        Md Islam
-                      </div>
-                      <!-- job -->
-                      <div
-                        class="text-[#9ab4b7] font-medium uppercase tracking-[2.24px]"
-                      >
-                        Customer
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- slide 2 -->
-                <div class="swiper-slide">
-                  <div class="h-full flex flex-col justify-center items-start">
-                    <div class="max-w-[680px] mx-auto text-center xl:text-left">
-                      <!-- message -->
-                      <p
-                        class="font-light relative text-[22px] text-[#4c5354] leading-[190%] text-center xl:text-left before:bg-quoteLeft before:bg-contain before:bg-bottom before:inline-block before:top-0 before:w-10 before:h-10 before:bg-no-repeat after:bg-quoteRight after:bg-contain after:bg-bottom after:inline-block after:top-0 after:w-10 after:h-10 after:bg-no-repeat mb-7"
-                      >
-                        <span class="mx-2"
-                          >This pharmacy is amazing! The staff speaks multiple languages, including Bengali, Urdu, and Hindi, which makes communication so much easier. They are always friendly, patient, and ready to help with any questions. It’s great to have a pharmacy that truly understands and cares for the community!</span
-                        >
-                      </p>
-                      <!-- name -->
-                      <div class="text-[26px] text-[#4c5354] font-semibold">
-                        Opu Mia
-                      </div>
-                      <!-- job -->
-                      <div
-                        class="text-[#9ab4b7] font-medium uppercase tracking-[2.24px]"
-                      >
-                        Customer
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- swiper pagination -->
-              <div class="swiper-pagination"></div>
+            <div class="form-row">
+              <div class="field"><input type="text" id="cname" name="name" placeholder=" " required /><label for="cname">Full name</label></div>
+              <div class="field"><input type="tel" id="cphone" name="phone" placeholder=" " required /><label for="cphone">Phone number</label></div>
             </div>
-          </div>
+            <div class="field"><textarea id="cmsg" name="message" placeholder=" " required></textarea><label for="cmsg">How can we help?</label></div>
+            <button class="btn btn-navy" type="submit" style="justify-self: start"><i class="ri-send-plane-fill"></i>Send message</button>
+            <div class="form-note" id="contactNote"><i class="ri-mail-send-line"></i>Your email app should open with your message ready to send.</div>
+          </form>
         </div>
       </div>
     </section>
-    <!-- end testimonials -->
-
-    <!-- team -->
-    <section class="team section">
-      <div class="container mx-auto">
-        <!-- title -->
-        <h2 class="team__title h2 mb-[50px] text-center xl:text-left">
-          Our Team
-        </h2>
-        <!-- slider -->
-        <div class="team__slider swiper min-h-[400px]">
-          <!-- additional required wrapper -->
-          <div class="swiper-wrapper">
-            <!-- slide 1 -->
-            <div class="swiper-slide">
-              <div class="flex flex-col md:flex-row gap-9">
-                <!-- item -->
-                <div class="flex-1 flex flex-col xl:flex-row">
-                  <div
-                    class="flex flex-col xl:flex-row items-center gap-[30px]"
-                  >
-                    <!-- img -->
-                    <div class="flex-1">
-                      <img src="/assets/img/departments/male.png" alt="" />
-                    </div>
-                    <!-- info -->
-                    <div class="flex-1 flex flex-col">
-                      <!-- name -->
-                      <h4 class="h4 mb-[10px]">Nazmul (Naz)</h4>
-                      <!-- job -->
-                      <div
-                        class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
-                      >
-                        Supervising Pharmacist / Owner
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- item -->
-                <div class="flex-1 flex flex-col xl:flex-row">
-                  <div
-                    class="flex flex-col xl:flex-row items-center gap-[30px]"
-                  >
-                    <!-- img -->
-                    <div class="flex-1">
-                      <img src="/assets/img/departments/male.png" alt="" />
-                    </div>
-                    <!-- info -->
-                    <div class="flex-1 flex flex-col">
-                      <!-- name -->
-                      <h4 class="h4 mb-[10px]">Asif</h4>
-                      <!-- job -->
-                      <div
-                        class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
-                      >
-                        Manager / Lead Pharmacy Technician
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- slide 2 -->
-            <div class="swiper-slide">
-              <div class="flex flex-col md:flex-row gap-9">
-                <!-- item -->
-                <div class="flex-1 flex flex-col xl:flex-row">
-                  <div
-                    class="flex flex-col xl:flex-row items-center gap-[30px]"
-                  >
-                    <!-- img -->
-                    <div class="flex-1">
-                      <img src="/assets/img/departments/male.png" alt="" />
-                    </div>
-                    <!-- info -->
-                    <div class="flex-1 flex flex-col">
-                      <!-- name -->
-                      <h4 class="h4 mb-[10px]">Monzur</h4>
-                      <!-- job -->
-                      <div
-                        class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
-                      >
-                        Front Store Manager
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- item -->
-                <div class="flex-1 flex flex-col xl:flex-row">
-                  <div
-                    class="flex flex-col xl:flex-row items-center gap-[30px]"
-                  >
-                    <!-- img -->
-                    <div class="flex-1">
-                      <img src="/assets/img/departments/male.png" alt="" />
-                    </div>
-                    <!-- info -->
-                    <div class="flex-1 flex flex-col">
-                      <!-- name -->
-                      <h4 class="h4 mb-[10px]">Thanem</h4>
-                      <!-- job -->
-                      <div
-                        class="font-medium uppercase tracking-[2.24px] text-[#9ab4b7] mb-[20px]"
-                      >
-                        Pharmacy Technician
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- swiper pagination -->
-          <div class="swiper-pagination"></div>
-        </div>
-      </div>
-    </section>
-    <!-- end team -->
-
-    <!-- faq -->
-    <section class="faq">
-      <div class="container mx-auto mb-2">
-        <h2 class="faq__title h2 text-center mb-[50px]">We've got answers</h2>
-        <!-- item wrapper -->
-        <div class="max-w-5xl mx-auto">
-          <!-- item -->
-          <div
-            class="faq__item px-[30px] pt-7 pb-4 border-b cursor-pointer select-none"
-          >
-            <!-- title & icon -->
-            <div class="flex items-center justify-between mb-[10px]">
-              <!-- title -->
-              <h4 class="h4">How can I transfer a prescription to your pharmacy?</h4>
-              <!-- icon -->
-              <div class="faq__btn text-accent">
-                <i class="ri-add-fill text-2xl"></i>
-              </div>
-            </div>
-            <!-- answer text -->
-            <div class="faq__answer h-0 overflow-hidden">
-              <p class="font-light">
-                Transferring a prescription is easy! Just call or visit us with your current pharmacy’s name and details, and we’ll handle the rest. If needed, we’ll also coordinate with your doctor to ensure a smooth transfer.
-              </p>
-            </div>
-          </div>
-          <!-- item -->
-          <div
-            class="faq__item px-[30px] pt-7 pb-4 border-b cursor-pointer select-none"
-          >
-            <!-- title & icon -->
-            <div class="flex items-center justify-between mb-[10px]">
-              <!-- title -->
-              <h4 class="h4">Do you accept my insurance plan?
-              </h4>
-              <!-- icon -->
-              <div class="faq__btn text-accent">
-                <i class="ri-add-fill text-2xl"></i>
-              </div>
-            </div>
-            <!-- answer text -->
-            <div class="faq__answer h-0 overflow-hidden">
-              <p class="font-light">
-                Yes! We accept Medicaid, Medicare, CVS Caremark (including Metropolus, Affinity, Healthfirst, Fidelis, Blue Cross Blue Shield, and more), as well as most private insurance plans. Feel free to contact us to confirm coverage!
-              </p>
-            </div>
-          </div>
-          <!-- item -->
-          <div
-            class="faq__item px-[30px] pt-7 pb-4 border-b cursor-pointer select-none"
-          >
-            <!-- title & icon -->
-            <div class="flex items-center justify-between mb-[10px]">
-              <!-- title -->
-              <h4 class="h4">
-                Do you offer home delivery for prescriptions?
-              </h4>
-              <!-- icon -->
-              <div class="faq__btn text-accent">
-                <i class="ri-add-fill text-2xl"></i>
-              </div>
-            </div>
-            <!-- answer text -->
-            <div class="faq__answer h-0 overflow-hidden">
-              <p class="font-light">
-                Yes! During our opening hours, we offer walking-distance delivery for emergencies. For after-hours needs, we also provide delivery to ensure you get your medications when you need them. Please call us to confirm if delivery is available for your location.
-              </p>
-            </div>
-          </div>
-          <!-- item -->
-          <div
-            class="faq__item px-[30px] pt-7 pb-4 border-b cursor-pointer select-none"
-          >
-            <!-- title & icon -->
-            <div class="flex items-center justify-between mb-[10px]">
-              <!-- title -->
-              <h4 class="h4">
-                Can I get my medication refilled online?
-              </h4>
-              <!-- icon -->
-              <div class="faq__btn text-accent">
-                <i class="ri-add-fill text-2xl"></i>
-              </div>
-            </div>
-            <!-- answer text -->
-            <div class="faq__answer h-0 overflow-hidden">
-              <p class="font-light">
-                Yes! At As-Salam Pharmacy, you can conveniently request medication refills online. Simply use our website's refill request feature, and our team will process your prescription promptly.  
-
-For added convenience, we also offer an auto-refill program to ensure you never miss a dose. Enroll today, and we’ll automatically refill your prescriptions when they’re due! If you have any questions, feel free to reach out to us.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- end faq -->
-
-    <!-- departments -->
-    <!-- <section class="departments section">
-      <div
-        class="departments__bg bg-departments bg-cover xl:bg-auto bg-center bg-no-repeat max-w-[1466px] mx-4 xl:mx-auto rounded-[20px] px-6 xl:px-0 py-12 xl:pt-[80px] xl:pb-[90px] relative min-h-[588px] flex items-center"
-      >
-        <div class="departments__container container mx-auto">
-          <div class="flex flex-col xl:flex-row gap-x-5">
-            <div
-              class="xl:w-[310px] flex flex-col gap-y-[30px] xl:gap-y-[40px] font-medium uppercase text-center xl:text-left text-base text-[#9ab4b7] xl:pt-3 xl:text-[17px] mb-[50px] xl:mb-0"
-            >
-              <div class="cursor-pointer hover:text-accent transition-all">
-                Laboratory Analysis
-              </div>
-              <div class="cursor-pointer hover:text-accent transition-all">
-                Cardiology Clinic
-              </div>
-              <div class="cursor-pointer hover:text-accent transition-all">
-                Gynecology Clinic
-              </div>
-              <div class="cursor-pointer hover:text-accent transition-all">
-                Pathology Clinic
-              </div>
-              <div class="cursor-pointer hover:text-accent transition-all">
-                Pediatrics Clinic
-              </div>
-              <div class="cursor-pointer hover:text-accent transition-all">
-                Neurology Clinic
-              </div>
-            </div>
-            <div class="xl:w-[640px]"> -->
-              <!-- title -->
-              <!-- <h2 class="h2 mb-[20px] text-center xl:text-left">
-                Cardiology Clinic -->
-              <!--</h2>-->
-              <!-- description -->
-              <!-- <p class="mb-[30px] font-light text-center xl:text-left">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Unde
-                molestiae libero ipsa atque accusamus temporibus odio corrupti
-                pariatur sed enim deserunt tempore repellendus provident.
-                <br /><br />
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad qui
-                voluptates reprehenderit maxime veniam quam neque distinctio
-                asperiores quaerat inventore.
-              </p>
-              <div
-                class="flex flex-col xl:flex-row items-center xl:justify-between max-w-[555px] mb-[50px] mx-auto xl:mx-0"
-              >
-                <div class="text-accent xl:border-r border-[#dcdcdc] xl:pr-6">
-                  Neurocritical Care
-                </div>
-                <div class="text-accent xl:border-r border-[#dcdcdc] xl:pr-6">
-                  Neuro Oncology
-                </div>
-                <div class="text-accent">Geriatric Neurology</div>
-              </div>
-              <button class="btn btn-lg btn-accent mx-auto xl:mx-0">
-                Learn more
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section> -->
-    <!-- end departments -->
-
-    <!-- blog -->
-    <section class="blog">
-      <div class="container mx-auto mt-[50px]">
-        <h2 class="blog__title h2 mb-[50px] text-center xl:text-left mt-[50px]">
-          Our Recents Posts
-        </h2>
-        <!-- blog posts -->
-        <div
-          class="flex flex-col xl:flex-row gap-y-6 xl:gap-y-0 items-center xl:justify-between mb-[50px]"
-        >
-          <!-- post 1 -->
-          <div
-            class="blog__post max-w-[420px] shadow-custom2 rounded-[10px] overflow-hidden cursor-pointer group"
-          >
-            <!-- img -->
-            <div class="relative overflow-hidden">
-              <img
-                class="group-hover:scale-110 transition-all duration-500"
-                src="/assets/img/blog/img-1.png"
-                alt=""
-              />
-              <!-- badge -->
-              <div
-                class="bg-accent-tertiary absolute bottom-0 left-0 text-white text-base tracking-[2.24px] font-medium uppercase py-[6px] px-[18px]"
-              >
-                Medical
-              </div>
-            </div>
-            <!-- text -->
-            <div class="px-5 py-6">
-              <!-- date -->
-              <div class="mb-4">Jan 2, 2023</div>
-              <!-- title -->
-              <h4 class="h4 mb-[10px]">
-                10 foods to avoid for your heart health
-              </h4>
-              <!-- description -->
-              <p class="font-light">
-                It's normal to feel anxiety, worry and grief any time you're
-                diagnosed with a condition that's certainly true...
-
-                <a href="" class="italic underline text-[#4c5354]">Read more</a>
-              </p>
-            </div>
-          </div>
-          <!-- post 2 -->
-          <div
-            class="blog__post max-w-[420px] shadow-custom2 rounded-[10px] overflow-hidden cursor-pointer group"
-          >
-            <!-- img -->
-            <div class="relative overflow-hidden">
-              <img
-                class="group-hover:scale-110 transition-all duration-500"
-                src="/assets/img/blog/img-2.png"
-                alt=""
-              />
-              <!-- badge -->
-              <div
-                class="bg-accent-tertiary absolute bottom-0 left-0 text-white text-base tracking-[2.24px] font-medium uppercase py-[6px] px-[18px]"
-              >
-                Medical
-              </div>
-            </div>
-            <!-- text -->
-            <div class="px-5 py-6">
-              <!-- date -->
-              <div class="mb-4">Jan 2, 2023</div>
-              <!-- title -->
-              <h4 class="h4 mb-[10px]">
-                10 foods to avoid for your heart health
-              </h4>
-              <!-- description -->
-              <p class="font-light">
-                It's normal to feel anxiety, worry and grief any time you're
-                diagnosed with a condition that's certainly true...
-
-                <a href="" class="italic underline text-[#4c5354]">Read more</a>
-              </p>
-            </div>
-          </div>
-          <!-- post 3 -->
-          <div
-            class="blog__post max-w-[420px] shadow-custom2 rounded-[10px] overflow-hidden cursor-pointer group"
-          >
-            <!-- img -->
-            <div class="relative overflow-hidden">
-              <img
-                class="group-hover:scale-110 transition-all duration-500"
-                src="/assets/img/blog/img-3.png"
-                alt=""
-              />
-              <!-- badge -->
-              <div
-                class="bg-accent-tertiary absolute bottom-0 left-0 text-white text-base tracking-[2.24px] font-medium uppercase py-[6px] px-[18px]"
-              >
-                Medical
-              </div>
-            </div>
-            <!-- text -->
-            <div class="px-5 py-6">
-              <!-- date -->
-              <div class="mb-4">Jan 2, 2023</div>
-              <!-- title -->
-              <h4 class="h4 mb-[10px]">
-                10 foods to avoid for your heart health
-              </h4>
-              <!-- description -->
-              <p class="font-light">
-                It's normal to feel anxiety, worry and grief any time you're
-                diagnosed with a condition that's certainly true...
-
-                <a href="" class="italic underline text-[#4c5354]">Read more</a>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- end blog -->
-
-    <!-- brands -->
-    <section class="brands section">
-      <div class="container mx-auto">
-        <div
-          class="flex flex-col xl:flex-row gap-y-12 xl:gap-y-0 justify-between items-center"
-        >
-          <img
-            class="brands__logo"
-            src="/assets/img/brands/Medicaid.png"
-            alt=""
-            width="200"
-            height="100"
-          />
-          <img
-            class="brands__logo"
-            src="/assets/img/brands/medicare.png"
-            alt=""
-            width="200"
-            height="100"
-          />
-          <img
-            class="brands__logo"
-            src="/assets/img/brands/cvs.png"
-            alt=""
-            width="200"
-            height="100"
-          />
-          <img
-            class="brands__logo"
-            src="/assets/img/brands/noor.png"
-            alt=""
-            width="200"
-            height="100"
-          />
-        </div>
-      </div>
-    </section>
-    <!-- end brands -->
 
     <div id="footer"></div>
-    <!-- SCRIPTS -->
-    <!-- swiper -->
-    <script src="/js/swiper-bundle.min.js"></script>
-    <!-- scroll reveal -->
-    <script src="/js/scrollreveal.min.js"></script>
-    <!-- main -->
-    <script src="/js/main.js"></script>
-
-    <!-- temp div -->
-    <!-- <div class="h-[4000px]"></div> -->
+    <script src="js/main.js"></script>
   </body>
 </html>

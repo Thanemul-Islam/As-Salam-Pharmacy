@@ -1,409 +1,98 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>As-Salam Patient</title>
-        <link rel="icon" type="image/x-icon" href="/assets/img/header/as-salam.png">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Education — As-Salam Pharmacy</title>
+    <meta name="description" content="Trusted articles on medicine, healthy lifestyle and nutrition from As-Salam Pharmacy." />
+    <meta name="theme-color" content="#0d2444" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="assets/img/favicon-64.png" />
+    <link rel="apple-touch-icon" href="assets/img/logo-256.png" />
+    <script>document.documentElement.classList.add("js");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="patient">
+    <div id="header"></div>
 
-        <!-- css -->
-        <link rel="stylesheet" href="/dist/output.css" />
-        <!-- icons -->
-        <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.min.css"
-        />
-        <!-- google fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-        rel="stylesheet"
-        />
-        <!-- swiper css -->
-        <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
-    </head>
-    <body class="bg-[#d6d6d4]">
-        <!-- SCRIPTS -->
-        <script src="/js/news.js"></script> 
-        <!-- swiper -->
-        <script src="/js/swiper-bundle.min.js"></script>
-        <!-- scroll reveal -->
-        <script src="/js/scrollreveal.min.js"></script>
-        <!-- main -->
-        <script src="/js/main.js"></script>
-        <script>
-        // Function to load external HTML into an element
-        function loadComponent(elementId, filePath) {
-            fetch(filePath)
-                .then(response => response.text())
-                .then(data => document.getElementById(elementId).innerHTML = data)
-                .catch(error => console.error('Error loading component:', error));
-        }
+    <section class="page-hero on-dark">
+      <span class="orb teal"></span>
+      <span class="orb gold"></span>
+      <span class="cap" style="--x: 8%; --y: 60%; --r: -28deg; --s: 1.1"></span>
+      <span class="cap teal" style="--x: 84%; --y: 30%; --r: 35deg; --s: 0.9; --d: -3s"></span>
+      <span class="cap" style="--x: 70%; --y: 78%; --r: 18deg; --s: 0.7; --d: -5s"></span>
+      <div class="wrap">
+        <div class="crumbs" data-reveal><a href="index.html">Home</a><i class="ri-arrow-right-s-line"></i><span>Patient Education</span></div>
+        <h1 class="h-xl" data-split>Learn something <em>healthy</em> today.</h1>
+        <p class="lead" data-reveal style="--i: 3">Hand-picked articles from trusted health sources on medicine, lifestyle and nutrition.</p>
+      </div>
+      <div class="curve"></div>
+    </section>
 
-        // Load the header and footer
-        loadComponent('header', '../header.html');
-        loadComponent('footer', '../footer.html');
-        </script>
-        <div id="header"></div> 
-        <!-- blog -->
-        <section class="container mx-auto py-12 px-6">
-            <h1 class="h1 mb-6 mt-10 justify-center text-center">Latest Articles</h1>
-            <div class="container mx-auto mt-[150px]">
-            <h2 class="blog__title h2 mb-[50px] text-center xl:text-left mt-[50px] text-accent">
-                Medicine
-            </h2>
-            <!-- blog posts -->
-            <div
-                class="flex flex-col xl:flex-row gap-y-6 xl:gap-y-0 items-center xl:justify-between mb-[50px]"
-            >
-                <!-- post 1 -->
-                <div
-                class="blog__post max-w-[420px] shadow-custom2 rounded-[10px] overflow-hidden cursor-pointer group"
-                >
-                <!-- img -->
-                <div class="relative overflow-hidden">
-                    <img
-                    class="group-hover:scale-110 transition-all duration-500"
-                    src="/assets/img/newsletter/cholestorol.jpeg"
-                    alt=""
-                    />
-                    <!-- badge -->
-                    <div
-                    class="bg-accent-tertiary absolute bottom-0 left-0 text-white text-base tracking-[2.24px] font-medium uppercase py-[6px] px-[18px]"
-                    >
-                    Medicine
-                    </div>
-                </div>
-                <!-- text -->
-                <div class="px-5 py-6">
-                    <!-- date -->
-                    <div class="mb-4">Apr 29, 2022</div>
-                    <!-- title -->
-                    <h4 class="h4 mb-[10px]">
-                    Cholesterol
-                    </h4>
-                    <!-- description -->
-                    <p class="font-light">
-                    Cholesterol isn't entirely the health villain it's made out to be, its name darkly linked to heart attack, stroke, 
-                    and other types of cardiovascular disease. Our bodies need cholesterol,
-                    <a href="https://www.health.harvard.edu/topics/cholesterol" class="italic underline text-[#4c5354]">Read more</a>
-                    </p>
-                </div>
-                </div>
-                <!-- post 2 -->
-                <div
-                class="blog__post max-w-[420px] shadow-custom2 rounded-[10px] overflow-hidden cursor-pointer group"
-                >
-                <!-- img -->
-                <div class="relative overflow-hidden">
-                    <img
-                    class="group-hover:scale-110 transition-all duration-500"
-                    src="/assets/img/newsletter/BloodPressureCheck_N1711_ts513115726.png"
-                    alt=""
-                    />
-                    <!-- badge -->
-                    <div
-                    class="bg-accent-tertiary absolute bottom-0 left-0 text-white text-base tracking-[2.24px] font-medium uppercase py-[6px] px-[18px]"
-                    >
-                    Medicine
-                    </div>
-                </div>
-                <!-- text -->
-                <div class="px-5 py-6">
-                    <!-- date -->
-                    <div class="mb-4">Apr 29, 2022</div>
-                    <!-- title -->
-                    <h4 class="h4 mb-[10px]">
-                    Controlling Your Blood Pressure
-                    </h4>
-                    <!-- description -->
-                    <p class="font-light">
-                    Blood pressure has gotten a bad rap. Some pressure is essential for circulation. 
-                    Without it, blood couldn't move from the heart to the brain and the toes and back again. 
-                    <a href="https://www.health.harvard.edu/topics/blood-pressure" class="italic underline text-[#4c5354]">Read more</a>
-                    </p>
-                </div>
-                </div>
-                <!-- post 3 -->
-                <div
-                class="blog__post max-w-[420px] shadow-custom2 rounded-[10px] overflow-hidden cursor-pointer group"
-                >
-                <!-- img -->
-                <div class="relative overflow-hidden">
-                    <img
-                    class="group-hover:scale-110 transition-all duration-500"
-                    src="/assets/img/newsletter/oral-diabetes.jpeg"
-                    alt=""
-                    />
-                    <!-- badge -->
-                    <div
-                    class="bg-accent-tertiary absolute bottom-0 left-0 text-white text-base tracking-[2.24px] font-medium uppercase py-[6px] px-[18px]"
-                    >
-                    Medicine
-                    </div>
-                </div>
-                <!-- text -->
-                <div class="px-5 py-6">
-                    <!-- date -->
-                    <div class="mb-4">Nov 23, 2022</div>
-                    <!-- title -->
-                    <h4 class="h4 mb-[10px]">
-                    Oral Diabetes Medications
-                    </h4>
-                    <!-- description -->
-                    <p class="font-light">
-                        Oral diabetes medications (pills) help people with Type 2 diabetes manage blood sugar levels. There are several different types. 
-                        You may need to take more than one kind or may have to take insulin and pills. 
-                        Your healthcare provider can discuss your options and the pros and cons of each.
-    
-                    <a href="https://my.clevelandclinic.org/health/articles/12070-oral-diabetes-medications" class="italic underline text-[#4c5354]">Read more</a>
-                    </p>
-                </div>
-                </div>
-            </div>
-            </div>
-        </section>
-        <!-- end blog -->
-        <!-- blog -->
-        <section class="container mx-auto py-12 px-6">            <div class="container mx-auto mt-[150px]">
-            <h2 class="blog__title h2 mb-[50px] text-center xl:text-left mt-[50px] text-accent">
-                Healthy Lifestyle
-            </h2>
-            <!-- blog posts -->
-            <div
-                class="flex flex-col xl:flex-row gap-y-6 xl:gap-y-0 items-center xl:justify-between mb-[50px]"
-            >
-                <!-- post 1 -->
-                <div
-                class="blog__post max-w-[420px] shadow-custom2 rounded-[10px] overflow-hidden cursor-pointer group"
-                >
-                <!-- img -->
-                <div class="relative overflow-hidden">
-                    <img
-                    class="group-hover:scale-110 transition-all duration-500"
-                    src="/assets/img/newsletter/family-848x445.jpg"
-                    alt=""
-                    />
-                    <!-- badge -->
-                    <div
-                    class="bg-accent-tertiary absolute bottom-0 left-0 text-white text-base tracking-[2.24px] font-medium uppercase py-[6px] px-[18px]"
-                    >
-                    Lifestyle
-                    </div>
-                </div>
-                <!-- text -->
-                <div class="px-5 py-6">
-                    <!-- date -->
-                    <div class="mb-4">July 25, 2023</div>
-                    <!-- title -->
-                    <h4 class="h4 mb-[10px]">
-                    Health Guides: Healthy Lifestyle Includes Mind and Body
-                    </h4>
-                    <!-- description -->
-                    <p class="font-light">
-                        Any lifestyle change is a “work in progress.” Lasting changes take time. 
-                        So, begin by setting small goals that are easy to add to your daily life and that you control. 
-                    <a href="https://familydoctor.org/health-guides-healthy-lifestyle/" class="italic underline text-[#4c5354]">Read more</a>
-                    </p>
-                </div>
-                </div>
-                <!-- post 2 -->
-                <div
-                class="blog__post max-w-[420px] shadow-custom2 rounded-[10px] overflow-hidden cursor-pointer group"
-                >
-                <!-- img -->
-                <div class="relative overflow-hidden">
-                    <img
-                    class="group-hover:scale-110 transition-all duration-500"
-                    src="/assets/img/newsletter/harvard-lifestyle.jpeg"
-                    alt=""
-                    />
-                    <!-- badge -->
-                    <div
-                    class="bg-accent-tertiary absolute bottom-0 left-0 text-white text-base tracking-[2.24px] font-medium uppercase py-[6px] px-[18px]"
-                    >
-                    Lifestyle
-                    </div>
-                </div>
-                <!-- text -->
-                <div class="px-5 py-6">
-                    <!-- date -->
-                    <div class="mb-4">March 25, 2023</div>
-                    <!-- title -->
-                    <h4 class="h4 mb-[10px]">
-                    Healthy lifestyle: 5 keys to a longer life
-                    </h4>
-                    <!-- description -->
-                    <p class="font-light">
-                    How is it that the United States spends the most money on healthcare, and yet still has the one of the 
-                    lowest life expectancies of all developed nations? (To be specific: $9,400 per capita, 79 years, and 31st.)
-                    <a href="https://www.health.harvard.edu/blog/healthy-lifestyle-5-keys-to-a-longer-life-2018070514186" class="italic underline text-[#4c5354]">Read more</a>
-                    </p>
-                </div>
-                </div>
-                <!-- post 3 -->
-                <div
-                class="blog__post max-w-[420px] shadow-custom2 rounded-[10px] overflow-hidden cursor-pointer group"
-                >
-                <!-- img -->
-                <div class="relative overflow-hidden">
-                    <img
-                    class="group-hover:scale-110 transition-all duration-500"
-                    src="/assets/img/newsletter/Elderly-Couple-Riding-Bikes.JPG.avif"
-                    alt=""
-                    />
-                    <!-- badge -->
-                    <div
-                    class="bg-accent-tertiary absolute bottom-0 left-0 text-white text-base tracking-[2.24px] font-medium uppercase py-[6px] px-[18px]"
-                    >
-                    Lifestyle
-                    </div>
-                </div>
-                <!-- text -->
-                <div class="px-5 py-6">
-                    <!-- date -->
-                    <div class="mb-4">Nov 1, 2020</div>
-                    <!-- title -->
-                    <h4 class="h4 mb-[10px]">
-                    Changing Your Habits for Better Health
-                    </h4>
-                    <!-- description -->
-                    <p class="font-light">
-                        Are you thinking about being more active? Have you been trying to cut back on less healthy foods? 
-                        Are you starting to eat better and move more but having a hard time sticking with these changes?
-    
-                    <a href="https://www.niddk.nih.gov/health-information/diet-nutrition/changing-habits-better-health" class="italic underline text-[#4c5354]">Read more</a>
-                    </p>
-                </div>
-                </div>
-            </div>
-            </div>
-        </section>
-        <!-- end blog -->
-        <!-- blog -->
-        <section class="container mx-auto py-12 px-6">            <div class="container mx-auto mt-[150px]">
-            <h2 class="blog__title h2 mb-[50px] text-center xl:text-left mt-[50px] text-accent">
-                Healthy Eating
-            </h2>
-            <!-- blog posts -->
-            <div
-                class="flex flex-col xl:flex-row gap-y-6 xl:gap-y-0 items-center xl:justify-between mb-[50px]"
-            >
-                <!-- post 1 -->
-                <div
-                class="blog__post max-w-[420px] shadow-custom2 rounded-[10px] overflow-hidden cursor-pointer group"
-                >
-                <!-- img -->
-                <div class="relative overflow-hidden">
-                    <img
-                    class="group-hover:scale-110 transition-all duration-500"
-                    src="/assets/img/newsletter/harvard.jpeg"
-                    alt=""
-                    />
-                    <!-- badge -->
-                    <div
-                    class="bg-accent-tertiary absolute bottom-0 left-0 text-white text-base tracking-[2.24px] font-medium uppercase py-[6px] px-[18px]"
-                    >
-                    Food
-                    </div>
-                </div>
-                <!-- text -->
-                <div class="px-5 py-6">
-                    <!-- date -->
-                    <div class="mb-4">Jan 31, 2023</div>
-                    <!-- title -->
-                    <h4 class="h4 mb-[10px]">
-                    Daily Nutrition for Healthy Lifestyle
-                    </h4>
-                    <!-- description -->
-                    <p class="font-light">
-                    Proper nutrition helps keep energy levels up and protects against many 
-                    age-related illnesses and diseases like heart disease, cancer, and diabetes. 
-    
-                    <a href="https://www.health.harvard.edu/topics/nutrition" class="italic underline text-[#4c5354]">Read more</a>
-                    </p>
-                </div>
-                </div>
-                <!-- post 2 -->
-                <div
-                class="blog__post max-w-[420px] shadow-custom2 rounded-[10px] overflow-hidden cursor-pointer group"
-                >
-                <!-- img -->
-                <div class="relative overflow-hidden">
-                    <img
-                    class="group-hover:scale-110 transition-all duration-500"
-                    src="/assets/img/newsletter/fiber-mother-child-carrot.jpg"
-                    alt=""
-                    />
-                    <!-- badge -->
-                    <div
-                    class="bg-accent-tertiary absolute bottom-0 left-0 text-white text-base tracking-[2.24px] font-medium uppercase py-[6px] px-[18px]"
-                    >
-                    Food
-                    </div>
-                </div>
-                <!-- text -->
-                <div class="px-5 py-6">
-                    <!-- date -->
-                    <div class="mb-4">March 1, 2024</div>
-                    <!-- title -->
-                    <h4 class="h4 mb-[10px]">
-                    Healthy Eating Tips | Nutrition
-                    </h4>
-                    <!-- description -->
-                    <p class="font-light">
-                        Most people in the United States need to increase their intake of dietary fiber, calcium, vitamin D, and potassium. 
-                        Healthy eating emphasizes fruits, vegetables, whole grains, dairy, and protein.
-    
-                    <a href="https://www.cdc.gov/nutrition/features/healthy-eating-tips.html" class="italic underline text-[#4c5354]">Read more</a>
-                    </p>
-                </div>
-                </div>
-                <!-- post 3 -->
-                <div
-                class="blog__post max-w-[420px] shadow-custom2 rounded-[10px] overflow-hidden cursor-pointer group"
-                >
-                <!-- img -->
-                <div class="relative overflow-hidden">
-                    <img
-                    class="group-hover:scale-110 transition-all duration-500"
-                    src="/assets/img/newsletter/Healthy-Eating-2.webp"
-                    alt=""
-                    />
-                    <!-- badge -->
-                    <div
-                    class="bg-accent-tertiary absolute bottom-0 left-0 text-white text-base tracking-[2.24px] font-medium uppercase py-[6px] px-[18px]"
-                    >
-                    Food
-                    </div>
-                </div>
-                <!-- text -->
-                <div class="px-5 py-6">
-                    <!-- date -->
-                    <div class="mb-4">Jan 16, 2025</div>
-                    <!-- title -->
-                    <h4 class="h4 mb-[10px]">
-                    Healthy Nutrition
-                    </h4>
-                    <!-- description -->
-                    <p class="font-light">
-                        Confused by all the conflicting nutrition advice out there? 
-                        These simple tips can help you enjoy healthy foods and create a well-balanced diet that improves how you think and feel.
-    
-                    <a href="https://www.helpguide.org/wellness/nutrition/healthy-diet" class="italic underline text-[#4c5354]">Read more</a>
-                    </p>
-                </div>
-                </div>
-            </div>
-            </div>
-        </section>
-        <!-- end blog -->
-        
-        
-        <div id="footer"></div>
+    <section class="section">
+      <div class="wrap">
+        <div class="sub-block">
+          <h2 class="group-title" data-reveal>Medicine</h2>
+          <div class="grid cols-3" data-stagger>
+            <a class="card article" href="https://www.health.harvard.edu/topics/cholesterol" target="_blank" rel="noopener">
+              <div class="thumb"><img src="assets/img/newsletter/cholestorol.jpeg" alt="" loading="lazy" /><span class="tag">Medicine</span></div>
+              <div class="body"><time>Apr 29, 2022</time><h3>Cholesterol</h3><p>Cholesterol isn't entirely the health villain it's made out to be, its name darkly linked to heart attack, stroke, and other types of cardiovascular disease. Our bodies need cholesterol…</p><span class="card-link">Read more <i class="ri-arrow-right-up-line"></i></span></div>
+            </a>
+            <a class="card article" href="https://www.health.harvard.edu/topics/blood-pressure" target="_blank" rel="noopener">
+              <div class="thumb"><img src="assets/img/newsletter/BloodPressureCheck_N1711_ts513115726.png" alt="" loading="lazy" /><span class="tag">Medicine</span></div>
+              <div class="body"><time>Apr 29, 2022</time><h3>Controlling Your Blood Pressure</h3><p>Blood pressure has gotten a bad rap. Some pressure is essential for circulation. Without it, blood couldn't move from the heart to the brain and the toes and back again.</p><span class="card-link">Read more <i class="ri-arrow-right-up-line"></i></span></div>
+            </a>
+            <a class="card article" href="https://my.clevelandclinic.org/health/articles/12070-oral-diabetes-medications" target="_blank" rel="noopener">
+              <div class="thumb"><img src="assets/img/newsletter/oral-diabetes.jpeg" alt="" loading="lazy" /><span class="tag">Medicine</span></div>
+              <div class="body"><time>Nov 23, 2022</time><h3>Oral Diabetes Medications</h3><p>Oral diabetes medications (pills) help people with Type 2 diabetes manage blood sugar levels. There are several different types. You may need to take more than one kind or may have to take insulin and pills. Your healthcare provider can discuss your options and the pros and cons of each.</p><span class="card-link">Read more <i class="ri-arrow-right-up-line"></i></span></div>
+            </a>
+          </div>
+        </div>
 
-        <!-- temp div -->
-        <!-- <div class="h-[4000px]"></div> -->
-    </body>
+        <div class="sub-block">
+          <h2 class="group-title" data-reveal>Healthy Lifestyle</h2>
+          <div class="grid cols-3" data-stagger>
+            <a class="card article" href="https://familydoctor.org/health-guides-healthy-lifestyle/" target="_blank" rel="noopener">
+              <div class="thumb"><img src="assets/img/newsletter/family-848x445.jpg" alt="" loading="lazy" /><span class="tag">Lifestyle</span></div>
+              <div class="body"><time>July 25, 2023</time><h3>Health Guides: Healthy Lifestyle Includes Mind and Body</h3><p>Any lifestyle change is a “work in progress.” Lasting changes take time. So, begin by setting small goals that are easy to add to your daily life and that you control.</p><span class="card-link">Read more <i class="ri-arrow-right-up-line"></i></span></div>
+            </a>
+            <a class="card article" href="https://www.health.harvard.edu/blog/healthy-lifestyle-5-keys-to-a-longer-life-2018070514186" target="_blank" rel="noopener">
+              <div class="thumb"><img src="assets/img/newsletter/harvard-lifestyle.jpeg" alt="" loading="lazy" /><span class="tag">Lifestyle</span></div>
+              <div class="body"><time>March 25, 2023</time><h3>Healthy lifestyle: 5 keys to a longer life</h3><p>How is it that the United States spends the most money on healthcare, and yet still has one of the lowest life expectancies of all developed nations? (To be specific: $9,400 per capita, 79 years, and 31st.)</p><span class="card-link">Read more <i class="ri-arrow-right-up-line"></i></span></div>
+            </a>
+            <a class="card article" href="https://www.niddk.nih.gov/health-information/diet-nutrition/changing-habits-better-health" target="_blank" rel="noopener">
+              <div class="thumb"><img src="assets/img/newsletter/Elderly-Couple-Riding-Bikes.JPG.avif" alt="" loading="lazy" /><span class="tag">Lifestyle</span></div>
+              <div class="body"><time>Nov 1, 2020</time><h3>Changing Your Habits for Better Health</h3><p>Are you thinking about being more active? Have you been trying to cut back on less healthy foods? Are you starting to eat better and move more but having a hard time sticking with these changes?</p><span class="card-link">Read more <i class="ri-arrow-right-up-line"></i></span></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <h2 class="group-title" data-reveal>Healthy Eating</h2>
+          <div class="grid cols-3" data-stagger>
+            <a class="card article" href="https://www.health.harvard.edu/topics/nutrition" target="_blank" rel="noopener">
+              <div class="thumb"><img src="assets/img/newsletter/harvard.jpeg" alt="" loading="lazy" /><span class="tag">Food</span></div>
+              <div class="body"><time>Jan 31, 2023</time><h3>Daily Nutrition for Healthy Lifestyle</h3><p>Proper nutrition helps keep energy levels up and protects against many age-related illnesses and diseases like heart disease, cancer, and diabetes.</p><span class="card-link">Read more <i class="ri-arrow-right-up-line"></i></span></div>
+            </a>
+            <a class="card article" href="https://www.cdc.gov/nutrition/features/healthy-eating-tips.html" target="_blank" rel="noopener">
+              <div class="thumb"><img src="assets/img/newsletter/fiber-mother-child-carrot.jpg" alt="" loading="lazy" /><span class="tag">Food</span></div>
+              <div class="body"><time>March 1, 2024</time><h3>Healthy Eating Tips | Nutrition</h3><p>Most people in the United States need to increase their intake of dietary fiber, calcium, vitamin D, and potassium. Healthy eating emphasizes fruits, vegetables, whole grains, dairy, and protein.</p><span class="card-link">Read more <i class="ri-arrow-right-up-line"></i></span></div>
+            </a>
+            <a class="card article" href="https://www.helpguide.org/wellness/nutrition/healthy-diet" target="_blank" rel="noopener">
+              <div class="thumb"><img src="assets/img/newsletter/Healthy-Eating-2.webp" alt="" loading="lazy" /><span class="tag">Food</span></div>
+              <div class="body"><time>Jan 16, 2025</time><h3>Healthy Nutrition</h3><p>Confused by all the conflicting nutrition advice out there? These simple tips can help you enjoy healthy foods and create a well-balanced diet that improves how you think and feel.</p><span class="card-link">Read more <i class="ri-arrow-right-up-line"></i></span></div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div id="footer"></div>
+    <script src="js/main.js"></script>
+  </body>
 </html>

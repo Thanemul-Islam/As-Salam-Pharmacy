@@ -1,139 +1,473 @@
-// mobile nav
-const mobileNav = document.querySelector('.mnav');
-const closeBtn = document.querySelector('.mnav__close-btn');
-const closeBtnIcn = document.querySelector('.mnav__close-btn-icon');
+/* As-Salam Pharmacy — site behaviour (no dependencies)
+   - shared header / footer (so every page stays in sync, works from file:// too)
+   - live "open now" status
+   - scroll reveals, count-ups, spotlight cards, tilt, slider, FAQ, filters, forms
+*/
+(function () {
+  "use strict";
 
-const navOpenedClass = 'left-0';
-const navClosedClass = '-left-[300px]';
-const arrowLeftClass = 'ri-arrow-left-s-line';
-const arrowRightClass = 'ri-arrow-right-s-line';
+  var PHONE = "(718) 291-0717";
+  var PHONE_HREF = "tel:+17182910717";
+  var EMAIL = "assalamrxstore@gmail.com";
+  var ADDRESS = "147-26 Hillside Ave, Jamaica, NY 11435";
+  var MAPS_LINK =
+    "https://www.google.com/maps/dir//147-26+Hillside+Ave.,+Jamaica,+NY+11435/@40.7058539,-73.8910078,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x89c260c36391d265:0xb47c919df1a0b2c8!2m2!1d-73.8086309!2d40.7059049";
+  var MAP_EMBED =
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6049.101826504588!2d-73.81118718804188!3d40.705887237869995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c260c36391d265%3A0xb47c919df1a0b2c8!2sAs%20Salam%20Pharmacy%20Inc.!5e0!3m2!1sen!2sus!4v1739312550990!5m2!1sen!2sus";
 
-closeBtn.addEventListener('click', () => {
-  if (mobileNav.classList.contains(navClosedClass)) {
-    mobileNav.classList.toggle(navOpenedClass);
+  var NAV = [
+    { id: "home", href: "index.html", label: "Home", n: "01" },
+    { id: "about", href: "about-us.html", label: "About Us", n: "02" },
+    { id: "patient", href: "patient.html", label: "Patient Education", n: "03" },
+    { id: "services", href: "services.html", label: "Services", n: "04" },
+    { id: "pill", href: "pill.html", label: "Pill Identifier", n: "05" },
+    { id: "refill", href: "refill.html", label: "Refill Medication", n: "06" },
+  ];
 
-    closeBtnIcn.classList.toggle(arrowLeftClass);
-    closeBtnIcn.classList.toggle(arrowRightClass);
+  /* ---------- opening hours (America/New_York) ---------- */
+  // JS getDay(): 0 = Sunday … 6 = Saturday. Times are decimal hours.
+  var HOURS = { 0: [10.5, 18], 1: [10, 20], 2: [10, 20], 3: [10, 20], 4: [10, 20], 5: [10, 20], 6: [10, 18] };
+  var FRIDAY_PRAYER = [12.5, 13.5];
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+  function nyNow() {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      weekday: "short",
+      hour: "numeric",
+      minute: "numeric",
+      hourCycle: "h23",
+    }).formatToParts(new Date());
+    var o = {};
+    parts.forEach(function (p) {
+      o[p.type] = p.value;
+    });
+    var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday);
+    return { day: day, t: parseInt(o.hour, 10) + parseInt(o.minute, 10) / 60 };
   }
-});
+  function fmt(t) {
+    var h = Math.floor(t),
+      m = Math.round((t - h) * 60);
+    var ap = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+    return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap;
+  }
+  function getStatus() {
+    var n = nyNow(),
+      h = HOURS[n.day];
+    if (n.t >= h[0] && n.t < h[1]) {
+      if (n.day === 5 && n.t >= FRIDAY_PRAYER[0] && n.t < FRIDAY_PRAYER[1])
+        return { open: false, text: "Closed for Friday prayer · back " + fmt(FRIDAY_PRAYER[1]) };
+      if (n.day === 5 && n.t < FRIDAY_PRAYER[0]) return { open: true, text: "Open now · until " + fmt(FRIDAY_PRAYER[0]) };
+      return { open: true, text: "Open now · until " + fmt(h[1]) };
+    }
+    if (n.t < h[0]) return { open: false, text: "Closed · opens today " + fmt(h[0]) };
+    var next = (n.day + 1) % 7;
+    return { open: false, text: "Closed · opens tomorrow " + fmt(HOURS[next][0]) };
+  }
 
-// swiper
-const team1Swiper = new Swiper('.team1', {
-  loop: true,
-  pagination: {
-    el: '.team1 .swiper-pagination',
-    clickable: true,
-  },
-  slidesPerView: 1,
-  spaceBetween: 30,
-});
+  /* ---------- shared header & footer ---------- */
+  var page = document.body.getAttribute("data-page") || "";
 
-const team2Swiper = new Swiper('.team2', {
-  loop: true,
-  pagination: {
-    el: '.team2 .swiper-pagination',
-    clickable: true,
-  },
-  slidesPerView: 1,
-  spaceBetween: 30,
-});
+  function navLinks(cls) {
+    return NAV.filter(function (l) {
+      return cls === "desk" ? l.id !== "refill" : true;
+    })
+      .map(function (l, i) {
+        var active = l.id === page ? " active" : "";
+        return cls === "desk"
+          ? '<a href="' + l.href + '" class="' + active.trim() + '">' + l.label + "</a>"
+          : '<li><a href="' + l.href + '" class="' + active.trim() + '" style="--i:' + i + '"><small>' + l.n + "</small>" + l.label + "</a></li>";
+      })
+      .join("");
+  }
 
+  function headerHTML() {
+    return (
+      '<div class="progress" id="progress"></div>' +
+      '<header class="site-header" id="siteHeader">' +
+      '<div class="topbar"><div class="wrap">' +
+      '<div class="topbar-links">' +
+      '<a href="' + PHONE_HREF + '"><i class="ri-phone-fill"></i>' + PHONE + "</a>" +
+      '<a class="addr" href="' + MAPS_LINK + '" target="_blank" rel="noopener"><i class="ri-map-pin-2-fill"></i>' + ADDRESS + "</a>" +
+      "</div>" +
+      '<div class="status" data-status><span class="dot"></span><span data-status-text>Checking hours…</span></div>' +
+      "</div></div>" +
+      '<div class="wrap header-main">' +
+      '<a class="brand" href="index.html" aria-label="As-Salam Pharmacy home">' +
+      '<img src="assets/img/logo-256.png" alt="" width="56" height="56">' +
+      '<span class="brand-text"><b>As-Salam</b><small>Pharmacy Inc.</small></span></a>' +
+      '<nav class="nav" aria-label="Main">' + navLinks("desk") + "</nav>" +
+      '<div class="header-cta">' +
+      '<a class="btn btn-gold btn-sm" href="refill.html"><i class="ri-capsule-fill"></i>Refill Medication</a>' +
+      '<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>' +
+      "</div></div></header>" +
+      '<aside class="mnav" id="mnav" aria-label="Menu"><ul>' + navLinks("mob") + "</ul>" +
+      '<div class="mnav-foot">' +
+      '<div class="status" data-status><span class="dot"></span><span data-status-text></span></div>' +
+      '<a href="' + PHONE_HREF + '"><i class="ri-phone-fill"></i>' + PHONE + "</a>" +
+      '<a href="' + MAPS_LINK + '" target="_blank" rel="noopener"><i class="ri-map-pin-2-fill"></i>' + ADDRESS + "</a>" +
+      "</div></aside>"
+    );
+  }
 
-// faq
-const faqItems = document.querySelectorAll('.faq__item');
+  function footerHTML() {
+    return (
+      '<footer class="footer on-dark" id="footer-el">' +
+      '<div class="wrap footer-grid">' +
+      "<div>" +
+      '<a class="brand" href="index.html"><img src="assets/img/logo-256.png" alt="" width="84" height="84">' +
+      '<span class="brand-text"><b>As-Salam</b><small>Pharmacy Inc.</small></span></a>' +
+      '<p class="footer-about">Your trusted local pharmacy, providing personalized care, multilingual support, and fast, reliable service for all your healthcare needs!</p>' +
+      '<ul class="contact-lines">' +
+      '<li><i class="ri-map-pin-2-fill"></i><a href="' + MAPS_LINK + '" target="_blank" rel="noopener">' + ADDRESS + "</a></li>" +
+      '<li><i class="ri-mail-fill"></i><a href="mailto:' + EMAIL + '">' + EMAIL + "</a></li>" +
+      '<li><i class="ri-phone-fill"></i><a href="' + PHONE_HREF + '">' + PHONE + "</a></li>" +
+      "</ul>" +
+      '<div class="socials"><a href="https://www.facebook.com/AsSalamPharmacyInc/" target="_blank" rel="noopener" aria-label="Facebook"><i class="ri-facebook-circle-fill"></i></a></div>' +
+      "</div>" +
+      "<div>" +
+      "<h4>Opening Hours</h4>" +
+      '<ul class="hours" id="hours">' +
+      '<li data-days="1,2,3,4,5"><span>Mon – Fri</span><span>10:00 AM – 8:00 PM</span></li>' +
+      '<li data-days="5"><span>Friday Prayer</span><span>Closed 12:30 – 1:30 PM</span></li>' +
+      '<li data-days="6"><span>Saturday</span><span>10:00 AM – 6:00 PM</span></li>' +
+      '<li data-days="0"><span>Sunday</span><span>10:30 AM – 6:00 PM</span></li>' +
+      "</ul></div>" +
+      "<div>" +
+      "<h4>Find Us</h4>" +
+      '<ul class="contact-lines">' + NAV.map(function (l) {
+        return '<li><i class="ri-arrow-right-s-line"></i><a href="' + l.href + '">' + l.label + "</a></li>";
+      }).join("") + "</ul>" +
+      '<div class="map"><iframe src="' + MAP_EMBED + '" title="Map to As-Salam Pharmacy" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
+      "</div></div>" +
+      '<div class="copyright"><div class="wrap"><span>&copy; ' + new Date().getFullYear() + " As-Salam Pharmacy Inc. All rights reserved.</span>" +
+      "<span>Made with care in Jamaica, NY</span></div></div>" +
+      "</footer>" +
+      '<button class="to-top" id="toTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>'
+    );
+  }
 
-faqItems.forEach((item) => {
-  const faqBtn = item.querySelector('.faq__btn');
+  var hdr = document.getElementById("header");
+  var ftr = document.getElementById("footer");
+  if (hdr) hdr.outerHTML = headerHTML();
+  if (ftr) ftr.outerHTML = footerHTML();
 
-  item.addEventListener('click', () => {
-    const isOpen = item.classList.toggle('open');
-    const iconClass = isOpen ? 'ri-subtract-fill' : 'ri-add-fill';
-    const iconElement = faqBtn.querySelector('i');
-    iconElement.classList = `${iconClass} text-2xl`;
+  /* ---------- status + today's hours ---------- */
+  function paintStatus() {
+    var s = getStatus();
+    document.querySelectorAll("[data-status]").forEach(function (el) {
+      el.classList.toggle("open", s.open);
+      el.classList.toggle("closed", !s.open);
+      el.querySelector("[data-status-text]").textContent = s.text;
+    });
+    var d = nyNow().day;
+    document.querySelectorAll("#hours li").forEach(function (li) {
+      li.classList.toggle("today", li.getAttribute("data-days").split(",").indexOf(String(d)) > -1);
+    });
+  }
+  paintStatus();
+  setInterval(paintStatus, 60000);
+
+  /* ---------- header scroll state, progress, back-to-top ---------- */
+  var header = document.getElementById("siteHeader");
+  var progress = document.getElementById("progress");
+  var toTop = document.getElementById("toTop");
+  var ticking = false;
+  function onScroll() {
+    var y = window.scrollY;
+    if (header) header.classList.toggle("scrolled", y > 24);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
+    if (toTop) toTop.classList.toggle("show", y > 700);
+    ticking = false;
+  }
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true }
+  );
+  onScroll();
+  if (toTop)
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+  /* ---------- mobile menu ---------- */
+  var burger = document.getElementById("burger");
+  function setMenu(open) {
+    document.body.classList.toggle("menu-open", open);
+    document.body.style.overflow = open ? "hidden" : "";
+    if (burger) {
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+  }
+  if (burger)
+    burger.addEventListener("click", function () {
+      setMenu(!document.body.classList.contains("menu-open"));
+    });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setMenu(false);
   });
-});
+  document.querySelectorAll("#mnav a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      setMenu(false);
+    });
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 1080) setMenu(false);
+  });
 
-// scroll reveal animations
-const sr = ScrollReveal({
-  origin: 'bottom',
-  distance: '60px',
-  duration: 3000,
-  delay: 250,
-  // reset: true // resets animation
-});
+  /* ---------- headline word-split ---------- */
+  function splitEl(el) {
+    var idx = 0;
+    function build(node) {
+      var frag = document.createDocumentFragment();
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          c.textContent.split(/(\s+)/).forEach(function (tok) {
+            if (!tok) return;
+            if (/^\s+$/.test(tok)) return frag.appendChild(document.createTextNode(" "));
+            var w = document.createElement("span");
+            w.className = "w";
+            var s = document.createElement("span");
+            s.textContent = tok;
+            s.style.setProperty("--wi", idx++);
+            w.appendChild(s);
+            frag.appendChild(w);
+          });
+        } else if (c.nodeType === 1) {
+          var clone = c.cloneNode(false);
+          clone.appendChild(build(c));
+          frag.appendChild(clone);
+        }
+      });
+      return frag;
+    }
+    var label = el.textContent.replace(/\s+/g, " ").trim();
+    el.setAttribute("aria-label", label);
+    var frag = build(el);
+    el.textContent = "";
+    el.appendChild(frag);
+  }
+  document.querySelectorAll("[data-split]").forEach(splitEl);
 
-// hero
-sr.reveal('.hero__text', { origin: 'top' });
-sr.reveal('.hero__img');
+  /* ---------- reveal on scroll + count-up ---------- */
+  document.querySelectorAll("[data-stagger]").forEach(function (p) {
+    Array.prototype.forEach.call(p.children, function (c, i) {
+      c.style.setProperty("--i", i);
+      if (!c.hasAttribute("data-reveal")) c.setAttribute("data-reveal", "");
+    });
+  });
 
-// stats
-sr.reveal('.stats__item', {
-  delay: 250,
-  distance: '100px',
-  interval: 100,
-  origin: 'top',
-});
+  function countUp(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var suffix = el.getAttribute("data-suffix") || "";
+    var dur = 1900,
+      start = performance.now();
+    function frame(now) {
+      var p = Math.min((now - start) / dur, 1);
+      var e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+      el.innerHTML = Math.round(target * e).toLocaleString("en-US") + (suffix ? "<sup>" + suffix + "</sup>" : "");
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
 
-// services
-sr.reveal('.services');
-sr.reveal('.services__top');
-sr.reveal('.services__item', {
-  delay: 250,
-  distance: '100px',
-  interval: 100,
-  origin: 'bottom',
-});
+  var targets = document.querySelectorAll("[data-reveal], [data-split], .steps, [data-count]");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var el = en.target;
+          el.classList.add("in");
+          if (el.hasAttribute("data-count")) countUp(el);
+          io.unobserve(el);
+          if (el.hasAttribute("data-reveal")) {
+            // once revealed, hand transform/transition back to the element's own hover styles
+            var wait = 1200 + (parseInt(el.style.getPropertyValue("--i"), 10) || 0) * 90;
+            setTimeout(function () {
+              el.removeAttribute("data-reveal");
+            }, wait);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -6% 0px" }
+    );
+    targets.forEach(function (t) {
+      io.observe(t);
+    });
+  } else {
+    targets.forEach(function (t) {
+      t.classList.add("in");
+      if (t.hasAttribute("data-count")) t.textContent = t.getAttribute("data-count") + (t.getAttribute("data-suffix") || "");
+    });
+  }
 
-// appointment
-sr.reveal('.appointment__title');
-sr.reveal('.appointment__form');
+  /* ---------- marquee: duplicate the track for a seamless loop ---------- */
+  document.querySelectorAll(".marquee-track").forEach(function (t) {
+    t.innerHTML += t.innerHTML;
+  });
 
-// testimonials
-sr.reveal('.testimonial');
-sr.reveal('.testimonial__constainer');
+  /* ---------- spotlight cards ---------- */
+  document.addEventListener(
+    "pointermove",
+    function (e) {
+      var card = e.target.closest && e.target.closest(".card");
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", e.clientX - r.left + "px");
+      card.style.setProperty("--my", e.clientY - r.top + "px");
+    },
+    { passive: true }
+  );
 
-// team
-sr.reveal('.team__title');
-sr.reveal('.team__slider');
+  /* ---------- emblem tilt ---------- */
+  var stage = document.querySelector(".stage");
+  if (stage && window.matchMedia("(hover: hover)").matches) {
+    var inner = stage.querySelector(".stage-inner");
+    window.addEventListener(
+      "pointermove",
+      function (e) {
+        var r = stage.getBoundingClientRect();
+        var x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+        var y = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+        inner.style.setProperty("--ry", (x * 22).toFixed(2) + "deg");
+        inner.style.setProperty("--rx", (-y * 18).toFixed(2) + "deg");
+      },
+      { passive: true }
+    );
+  }
 
-// faq
-sr.reveal('.faq__title');
-sr.reveal('.faq__item', {
-  delay: 250,
-  distance: '100px',
-  interval: 100,
-  origin: 'bottom',
-});
+  /* ---------- testimonial slider ---------- */
+  document.querySelectorAll(".slider").forEach(function (sl) {
+    var slides = sl.querySelectorAll(".slide");
+    var dotsWrap = sl.querySelector(".dots");
+    var cur = 0,
+      timer;
+    slides.forEach(function (_, i) {
+      var b = document.createElement("button");
+      b.setAttribute("aria-label", "Show testimonial " + (i + 1));
+      b.addEventListener("click", function () {
+        go(i, true);
+      });
+      dotsWrap.appendChild(b);
+    });
+    function go(i, user) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach(function (s, k) {
+        s.classList.toggle("on", k === cur);
+      });
+      dotsWrap.querySelectorAll("button").forEach(function (d, k) {
+        d.classList.toggle("on", k === cur);
+      });
+      if (user) restart();
+    }
+    function restart() {
+      clearInterval(timer);
+      timer = setInterval(function () {
+        go(cur + 1);
+      }, 7500);
+    }
+    sl.querySelector(".prev").addEventListener("click", function () {
+      go(cur - 1, true);
+    });
+    sl.querySelector(".next").addEventListener("click", function () {
+      go(cur + 1, true);
+    });
+    sl.addEventListener("mouseenter", function () {
+      clearInterval(timer);
+    });
+    sl.addEventListener("mouseleave", restart);
+    go(0);
+    restart();
+  });
 
-// departments
-sr.reveal('.departments__bg');
-sr.reveal('.departments__container');
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll(".faq-item").forEach(function (item, _, all) {
+    var q = item.querySelector(".faq-q");
+    q.addEventListener("click", function () {
+      var open = item.classList.contains("open");
+      all.forEach(function (o) {
+        o.classList.remove("open");
+        o.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      });
+      if (!open) {
+        item.classList.add("open");
+        q.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
 
-// blog
-sr.reveal('.blog__title');
-sr.reveal('.blog__post', {
-  delay: 250,
-  distance: '100px',
-  interval: 100,
-  origin: 'bottom',
-});
+  /* ---------- service filters ---------- */
+  var filters = document.querySelectorAll(".filter");
+  filters.forEach(function (f) {
+    f.addEventListener("click", function () {
+      filters.forEach(function (x) {
+        x.classList.remove("active");
+      });
+      f.classList.add("active");
+      var cat = f.getAttribute("data-filter"),
+        k = 0;
+      document.querySelectorAll(".svc").forEach(function (c) {
+        var show = cat === "all" || c.getAttribute("data-cat") === cat;
+        c.classList.toggle("hide", !show);
+        c.classList.remove("pop");
+        if (show) {
+          c.style.setProperty("--k", k++);
+          void c.offsetWidth; // restart animation
+          c.classList.add("pop");
+          c.classList.add("in");
+        }
+      });
+    });
+  });
 
-// brands
-sr.reveal('.brands__logo', {
-  delay: 250,
-  distance: '100px',
-  interval: 100,
-  origin: 'bottom',
-});
+  /* ---------- contact form → opens the visitor's email app ---------- */
+  var contact = document.getElementById("contactForm");
+  if (contact) {
+    contact.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = new FormData(contact);
+      var subject = "[" + (f.get("dept") || "General") + "] Message from " + f.get("name");
+      var body = f.get("message") + "\n\n— " + f.get("name") + "\nPhone: " + f.get("phone");
+      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      document.getElementById("contactNote").classList.add("show");
+    });
+  }
 
-// newsletter
-sr.reveal('.newsletter');
-sr.reveal('.newsletter__container');
-
-// footer
-sr.reveal('.footer__item', {
-  delay: 250,
-  distance: '100px',
-  interval: 100,
-  origin: 'bottom',
-});
+  /* ---------- refill form → Google Form (unchanged endpoint & fields) ---------- */
+  var refill = document.getElementById("refillForm");
+  if (refill) {
+    var GOOGLE_FORM =
+      "https://docs.google.com/forms/d/e/1FAIpQLScoRIHA8pobhH-7LjHTM_7QyZr3bgoax81dIDTgTY4LdJeIUQ/formResponse";
+    refill.addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("timestamp").value = new Date().toLocaleString();
+      var btn = refill.querySelector("button[type=submit]");
+      var label = btn.innerHTML;
+      btn.classList.add("loading");
+      btn.innerHTML = '<i class="ri-loader-4-line"></i>Sending…';
+      fetch(GOOGLE_FORM, { method: "POST", mode: "no-cors", body: new FormData(refill) })
+        .then(function () {
+          document.getElementById("successMessage").classList.add("show");
+          refill.reset();
+        })
+        .catch(function (err) {
+          console.error("Error submitting form:", err);
+          alert("Sorry, something went wrong. Please call us at " + PHONE + ".");
+        })
+        .finally(function () {
+          btn.classList.remove("loading");
+          btn.innerHTML = label;
+        });
+    });
+  }
+})();

@@ -1,57 +1,57 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>As-Salam Pill</title>
-        <link rel="icon" type="image/x-icon" href="/assets/img/header/as-salam.png">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pill Identifier — As-Salam Pharmacy</title>
+    <meta name="description" content="Pill identifier coming soon from As-Salam Pharmacy." />
+    <meta name="theme-color" content="#0d2444" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="assets/img/favicon-64.png" />
+    <link rel="apple-touch-icon" href="assets/img/logo-256.png" />
+    <script>document.documentElement.classList.add("js");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="pill">
+    <div id="header"></div>
 
-        <!-- css -->
-        <link rel="stylesheet" href="/dist/output.css" />
-        <!-- icons -->
-        <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.min.css"
-        />
-        <!-- google fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-        rel="stylesheet"
-        />
-        <!-- swiper css -->
-        <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
-    </head>
-    <body class="bg-[#d6d6d4]">
-        <!-- SCRIPTS -->
-        <!-- swiper -->
-        <script src="/js/swiper-bundle.min.js"></script>
-        <!-- scroll reveal -->
-        <script src="/js/scrollreveal.min.js"></script>
-        <!-- main -->
-        <script src="/js/main.js"></script>
-        <script>
-        // Function to load external HTML into an element
-        function loadComponent(elementId, filePath) {
-            fetch(filePath)
-                .then(response => response.text())
-                .then(data => document.getElementById(elementId).innerHTML = data)
-                .catch(error => console.error('Error loading component:', error));
-        }
+    <section class="page-hero on-dark">
+      <span class="orb teal"></span>
+      <span class="orb gold"></span>
+      <span class="cap" style="--x: 8%; --y: 60%; --r: -28deg; --s: 1.1"></span>
+      <span class="cap teal" style="--x: 84%; --y: 30%; --r: 35deg; --s: 0.9; --d: -3s"></span>
+      <span class="cap" style="--x: 70%; --y: 78%; --r: 18deg; --s: 0.7; --d: -5s"></span>
+      <div class="wrap">
+        <div class="crumbs" data-reveal><a href="index.html">Home</a><i class="ri-arrow-right-s-line"></i><span>Pill Identifier</span></div>
+        <h1 class="h-xl" data-split>Pill <em>Identifier</em></h1>
+        <p class="lead" data-reveal style="--i: 3">Coming soon.</p>
+      </div>
+      <div class="curve"></div>
+    </section>
 
-        // Load the header and footer
-        loadComponent('header', '../header.html');
-        loadComponent('footer', '../footer.html');
-        </script>
-        <div id="header"></div> 
-        <section class="container mx-auto py-12 px-6">
-            <h1 class="h1 mb-6 justify-center text-center">Coming Soon</h1>
-        </section>
-        
-        <div id="footer"></div>
+    <section class="section">
+      <div class="wrap soon">
+        <div class="pill-art" data-reveal="zoom">
+          <span class="big-cap"></span><span class="tab t1"></span><span class="tab t2"></span>
+        </div>
+        <span class="eyebrow" data-reveal>In the works</span>
+        <h2 class="h-lg" data-reveal style="--i: 1">Our pill identifier is <em>on its way.</em></h2>
+        <p class="lead" data-reveal style="--i: 2; margin: 1.2rem auto 0">
+          We’re building a simple tool to help you identify your medications. Need help with a pill right now? Call or
+          stop by and our pharmacists will be happy to help.
+        </p>
+        <div class="contact-pill" data-reveal style="--i: 3">
+          <a class="btn btn-gold" href="tel:+17182910717"><i class="ri-phone-fill"></i>(718) 291-0717</a>
+          <a class="btn btn-outline" href="index.html"><i class="ri-arrow-left-line"></i>Back home</a>
+        </div>
+      </div>
+    </section>
 
-        <!-- temp div -->
-        <!-- <div class="h-[4000px]"></div> -->
-    </body>
+    <div id="footer"></div>
+    <script src="js/main.js"></script>
+  </body>
 </html>
