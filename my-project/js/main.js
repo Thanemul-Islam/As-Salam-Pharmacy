@@ -90,6 +90,13 @@
       "</div>" +
       '<div class="status" data-status><span class="dot"></span><span data-status-text>Checking hours…</span></div>' +
       "</div></div>" +
+      '<div class="masthead"><div class="wrap">' +
+      '<span class="mast-line"></span>' +
+      '<a class="mast-brand" href="index.html" aria-label="As-Salam Pharmacy home">' +
+      '<img src="assets/img/logo.png" alt="" width="96" height="96">' +
+      '<span class="mast-text"><b>As-Salam Pharmacy</b><small>Pharmacy Inc. &nbsp;·&nbsp; Jamaica, NY</small></span></a>' +
+      '<span class="mast-line"></span>' +
+      "</div></div>" +
       '<div class="wrap header-main">' +
       '<a class="brand" href="index.html" aria-label="As-Salam Pharmacy home">' +
       '<img src="assets/img/logo-256.png" alt="" width="56" height="56">' +
@@ -277,7 +284,8 @@
     requestAnimationFrame(frame);
   }
 
-  var targets = document.querySelectorAll("[data-reveal], [data-split], .steps, [data-count]");
+  var targets = document.querySelectorAll("[data-reveal], [data-split], .steps");
+  var counters = document.querySelectorAll("[data-count]");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(
       function (entries) {
@@ -301,8 +309,20 @@
     targets.forEach(function (t) {
       io.observe(t);
     });
+    // counters start as soon as any part of them shows (they can peek in at the fold on big screens)
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("in");
+        countUp(en.target);
+        cio.unobserve(en.target);
+      });
+    });
+    counters.forEach(function (c) {
+      cio.observe(c);
+    });
   } else {
-    targets.forEach(function (t) {
+    Array.prototype.slice.call(targets).concat(Array.prototype.slice.call(counters)).forEach(function (t) {
       t.classList.add("in");
       if (t.hasAttribute("data-count")) t.textContent = t.getAttribute("data-count") + (t.getAttribute("data-suffix") || "");
     });
