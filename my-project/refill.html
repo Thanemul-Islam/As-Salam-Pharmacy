@@ -46,7 +46,7 @@
           <form class="form" id="refillForm">
             <div class="field"><input type="text" id="r-name" name="entry.211421422" placeholder=" " required autocomplete="name" /><label for="r-name">Full name</label></div>
             <div class="form-row">
-              <div class="field"><input type="tel" id="r-phone" name="entry.1492344918" placeholder=" " required autocomplete="tel" /><label for="r-phone">Phone number</label></div>
+              <div class="field"><input type="tel" id="r-phone" name="entry.1492344918" placeholder=" " required autocomplete="tel" inputmode="tel" /><label for="r-phone">Phone number</label></div>
               <div class="field"><input type="date" id="r-dob" name="entry.1288867141" required /><label for="r-dob">Date of birth</label></div>
             </div>
             <div class="field">
@@ -59,9 +59,10 @@
             </div>
             <div class="field"><textarea id="r-meds" name="entry.935030306" placeholder=" " required></textarea><label for="r-meds">Medications — list them, or write “All Refills”</label></div>
             <label class="consent"><input type="checkbox" required /><span>I consent to the collection and processing of my personal data according to the privacy policy.</span></label>
-            <input type="hidden" name="entry.421753319" id="timestamp" />
+            
             <button class="btn btn-gold" type="submit" style="justify-self: start"><i class="ri-send-plane-fill"></i>Send refill request</button>
-            <div class="form-note" id="successMessage"><i class="ri-checkbox-circle-fill"></i>Your refill request has been submitted successfully! We’ll notify you when it’s ready.</div>
+            <div class="form-note error" id="errorMessage" role="alert"><i class="ri-error-warning-fill"></i>Sorry, we couldn’t send your request. Please check your connection and try again, or call us at <a href="tel:+17182910717" style="text-decoration: underline">(718) 291-0717</a>.</div>
+            <div class="form-note" id="successMessage" role="status"><i class="ri-checkbox-circle-fill"></i>Your refill request has been submitted successfully! We’ll notify you when it’s ready.</div>
           </form>
         </div>
         <p class="center" style="margin-top: 2rem; color: var(--muted)" data-reveal>

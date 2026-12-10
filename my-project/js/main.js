@@ -460,26 +460,60 @@
     });
   }
 
-  /* ---------- refill form → Google Form (unchanged endpoint & fields) ---------- */
+  /* ---------- refill form → Google Form ----------
+     Field names are the form's real question IDs (checked against the live form):
+       211421422 Full Name · 1492344918 Phone · 1288867141 Date of Birth (date type)
+       165663569 Auto Refill Request · 935030306 Medications · 421753319 Submission Time */
   var refill = document.getElementById("refillForm");
   if (refill) {
     var GOOGLE_FORM =
       "https://docs.google.com/forms/d/e/1FAIpQLScoRIHA8pobhH-7LjHTM_7QyZr3bgoax81dIDTgTY4LdJeIUQ/formResponse";
+    var DOB_ENTRY = "entry.1288867141";
+    refill.querySelector('[name="' + DOB_ENTRY + '"]').max = new Date().toISOString().slice(0, 10); // no future birthdays
+    var okNote = document.getElementById("successMessage");
+    var errNote = document.getElementById("errorMessage");
+
+    function buildPayload() {
+      var fd = new FormData(refill);
+      // trim free-text answers
+      fd.forEach(function (v, k) {
+        if (typeof v === "string" && k !== DOB_ENTRY) fd.set(k, v.trim());
+      });
+      // Google date questions take year / month / day parts
+      var parts = String(fd.get(DOB_ENTRY) || "").split("-");
+      fd.delete(DOB_ENTRY);
+      if (parts.length === 3) {
+        fd.append(DOB_ENTRY + "_year", String(parseInt(parts[0], 10)));
+        fd.append(DOB_ENTRY + "_month", String(parseInt(parts[1], 10)));
+        fd.append(DOB_ENTRY + "_day", String(parseInt(parts[2], 10)));
+      }
+      // submission time, always in the pharmacy's time zone
+      fd.set(
+        "entry.421753319",
+        new Date().toLocaleString("en-US", { timeZone: "America/New_York", dateStyle: "short", timeStyle: "short" }) + " ET"
+      );
+      return fd;
+    }
+
     refill.addEventListener("submit", function (e) {
       e.preventDefault();
-      document.getElementById("timestamp").value = new Date().toLocaleString();
+      okNote.classList.remove("show");
+      errNote.classList.remove("show");
       var btn = refill.querySelector("button[type=submit]");
       var label = btn.innerHTML;
       btn.classList.add("loading");
       btn.innerHTML = '<i class="ri-loader-4-line"></i>Sending…';
-      fetch(GOOGLE_FORM, { method: "POST", mode: "no-cors", body: new FormData(refill) })
+      // no-cors: Google gives no readable response, so only network failures can be detected
+      fetch(GOOGLE_FORM, { method: "POST", mode: "no-cors", body: buildPayload() })
         .then(function () {
-          document.getElementById("successMessage").classList.add("show");
           refill.reset();
+          okNote.classList.add("show");
+          okNote.scrollIntoView({ behavior: "smooth", block: "center" });
         })
         .catch(function (err) {
           console.error("Error submitting form:", err);
-          alert("Sorry, something went wrong. Please call us at " + PHONE + ".");
+          errNote.classList.add("show");
+          errNote.scrollIntoView({ behavior: "smooth", block: "center" });
         })
         .finally(function () {
           btn.classList.remove("loading");

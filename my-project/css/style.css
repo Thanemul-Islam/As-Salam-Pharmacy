@@ -2100,6 +2100,13 @@ h3 em {
   display: flex;
   animation: pop 0.6s var(--ease);
 }
+.form-note.error {
+  background: #fdecea;
+  color: #7a1f17;
+}
+.form-note.error i {
+  color: #c0392b;
+}
 .form-note i {
   font-size: 1.6rem;
   color: var(--teal-600);
