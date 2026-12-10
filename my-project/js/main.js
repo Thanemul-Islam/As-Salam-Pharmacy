@@ -45,9 +45,22 @@
     var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday);
     return { day: day, t: parseInt(o.hour, 10) + parseInt(o.minute, 10) / 60 };
   }
+  function T(s, v) {
+    return window.I18N ? window.I18N.t(s, v) : v ? s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }) : s;
+  }
+  var BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+  function bnNum(s) {
+    return String(s).replace(/\d/g, function (d) { return BN_DIGITS[d]; });
+  }
   function fmt(t) {
     var h = Math.floor(t),
       m = Math.round((t - h) * 60);
+    if (window.I18N && window.I18N.lang() === "bn") {
+      // Bengali reads "সকাল ১০টা" (period of day first, then the hour)
+      var part = h < 12 ? "সকাল" : h < 15 ? "দুপুর" : h < 19 ? "বিকাল" : "রাত";
+      var h12 = h % 12 || 12;
+      return part + " " + bnNum(h12) + (m ? ":" + bnNum(String(m).padStart(2, "0")) : "টা");
+    }
     var ap = h >= 12 ? "PM" : "AM";
     h = h % 12 || 12;
     return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap;
@@ -57,13 +70,13 @@
       h = HOURS[n.day];
     if (n.t >= h[0] && n.t < h[1]) {
       if (n.day === 5 && n.t >= FRIDAY_PRAYER[0] && n.t < FRIDAY_PRAYER[1])
-        return { open: false, text: "Closed for Friday prayer · back " + fmt(FRIDAY_PRAYER[1]) };
-      if (n.day === 5 && n.t < FRIDAY_PRAYER[0]) return { open: true, text: "Open now · until " + fmt(FRIDAY_PRAYER[0]) };
-      return { open: true, text: "Open now · until " + fmt(h[1]) };
+        return { open: false, text: T("Closed for Friday prayer · back {time}", { time: fmt(FRIDAY_PRAYER[1]) }) };
+      if (n.day === 5 && n.t < FRIDAY_PRAYER[0]) return { open: true, text: T("Open now · until {time}", { time: fmt(FRIDAY_PRAYER[0]) }) };
+      return { open: true, text: T("Open now · until {time}", { time: fmt(h[1]) }) };
     }
-    if (n.t < h[0]) return { open: false, text: "Closed · opens today " + fmt(h[0]) };
+    if (n.t < h[0]) return { open: false, text: T("Closed · opens today {time}", { time: fmt(h[0]) }) };
     var next = (n.day + 1) % 7;
-    return { open: false, text: "Closed · opens tomorrow " + fmt(HOURS[next][0]) };
+    return { open: false, text: T("Closed · opens tomorrow {time}", { time: fmt(HOURS[next][0]) }) };
   }
 
   /* ---------- shared header & footer ---------- */
@@ -79,6 +92,18 @@
       .join("");
   }
 
+  function langHTML() {
+    return (
+      '<div class="lang" id="lang">' +
+      '<button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><i class="ri-global-line"></i><span data-no-i18n id="langCode">EN</span><i class="ri-arrow-down-s-line caret"></i></button>' +
+      '<div class="lang-menu" id="langMenu" role="menu" data-no-i18n>' +
+      '<button role="menuitemradio" data-lang="en" lang="en">English</button>' +
+      '<button role="menuitemradio" data-lang="es" lang="es">Español</button>' +
+      '<button role="menuitemradio" data-lang="bn" lang="bn">বাংলা</button>' +
+      "</div></div>"
+    );
+  }
+
   function headerHTML() {
     return (
       '<div class="progress" id="progress"></div>' +
@@ -88,7 +113,7 @@
       '<a href="' + PHONE_HREF + '"><i class="ri-phone-fill"></i>' + PHONE + "</a>" +
       '<a class="addr" href="' + MAPS_LINK + '" target="_blank" rel="noopener"><i class="ri-map-pin-2-fill"></i>' + ADDRESS + "</a>" +
       "</div>" +
-      '<div class="status" data-status><span class="dot"></span><span data-status-text>Checking hours…</span></div>' +
+      '<div class="status" data-status><span class="dot"></span><span data-status-text data-no-i18n>Checking hours…</span></div>' +
       "</div></div>" +
       '<div class="masthead"><div class="wrap">' +
       '<span class="mast-line"></span>' +
@@ -102,13 +127,13 @@
       '<img src="assets/img/logo-256.png" alt="" width="56" height="56">' +
       '<span class="brand-text"><b>As-Salam</b><small>Pharmacy Inc.</small></span></a>' +
       '<nav class="nav" aria-label="Main">' + navLinks("desk") + "</nav>" +
-      '<div class="header-cta">' +
+      '<div class="header-cta">' + langHTML() +
       '<a class="btn btn-gold btn-sm" href="#footer-el"><i class="ri-time-line"></i>Opening Hours</a>' +
       '<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>' +
       "</div></div></header>" +
       '<aside class="mnav" id="mnav" aria-label="Menu"><ul>' + navLinks("mob") + "</ul>" +
       '<div class="mnav-foot">' +
-      '<div class="status" data-status><span class="dot"></span><span data-status-text></span></div>' +
+      '<div class="status" data-status><span class="dot"></span><span data-status-text data-no-i18n></span></div>' +
       '<a href="' + PHONE_HREF + '"><i class="ri-phone-fill"></i>' + PHONE + "</a>" +
       '<a href="' + MAPS_LINK + '" target="_blank" rel="noopener"><i class="ri-map-pin-2-fill"></i>' + ADDRESS + "</a>" +
       "</div></aside>"
@@ -145,7 +170,7 @@
       }).join("") + "</ul>" +
       '<div class="map"><iframe src="' + MAP_EMBED + '" title="Map to As-Salam Pharmacy" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
       "</div></div>" +
-      '<div class="copyright"><div class="wrap"><span>&copy; ' + new Date().getFullYear() + " As-Salam Pharmacy Inc. All rights reserved.</span>" +
+      '<div class="copyright"><div class="wrap"><span><span data-no-i18n>&copy; ' + new Date().getFullYear() + "</span> <span>As-Salam Pharmacy Inc. All rights reserved.</span></span>" +
       "<span>Made with care in Jamaica, NY</span></div></div>" +
       "</footer>" +
       '<button class="to-top" id="toTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>'
@@ -209,7 +234,7 @@
     document.body.style.overflow = open ? "hidden" : "";
     if (burger) {
       burger.setAttribute("aria-expanded", String(open));
-      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      burger.setAttribute("aria-label", T(open ? "Close menu" : "Open menu"));
     }
   }
   if (burger)
@@ -228,8 +253,38 @@
     if (window.innerWidth > 1200) setMenu(false);
   });
 
+  /* ---------- language picker ---------- */
+  var langBtn = document.getElementById("langBtn");
+  var langMenu = document.getElementById("langMenu");
+  function setLangMenu(open) {
+    if (!langMenu) return;
+    langMenu.classList.toggle("open", open);
+    langBtn.setAttribute("aria-expanded", String(open));
+  }
+  if (langBtn) {
+    langBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setLangMenu(!langMenu.classList.contains("open"));
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest("#lang")) setLangMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setLangMenu(false);
+    });
+    langMenu.addEventListener("click", function () {
+      setLangMenu(false);
+    });
+  }
+  document.addEventListener("langchange", function () {
+    var c = document.getElementById("langCode");
+    if (c) c.textContent = window.I18N.lang().toUpperCase();
+    if (burger) burger.setAttribute("aria-label", T(document.body.classList.contains("menu-open") ? "Close menu" : "Open menu"));
+  });
+
   /* ---------- headline word-split ---------- */
   function splitEl(el) {
+    if (el.querySelector(".w")) return; // already split
     var idx = 0;
     function build(node) {
       var frag = document.createDocumentFragment();
@@ -259,6 +314,13 @@
     var frag = build(el);
     el.textContent = "";
     el.appendChild(frag);
+  }
+  window.SITE = { splitEl: splitEl, paintStatus: paintStatus, getStatus: getStatus };
+  // translate the pristine page first (this also re-splits translated headlines), then split whatever is left
+  if (window.I18N) {
+    window.I18N.init();
+    var cc = document.getElementById("langCode");
+    if (cc) cc.textContent = window.I18N.lang().toUpperCase();
   }
   document.querySelectorAll("[data-split]").forEach(splitEl);
 
@@ -502,7 +564,7 @@
       var btn = refill.querySelector("button[type=submit]");
       var label = btn.innerHTML;
       btn.classList.add("loading");
-      btn.innerHTML = '<i class="ri-loader-4-line"></i>Sending…';
+      btn.innerHTML = '<i class="ri-loader-4-line"></i>' + T("Sending…");
       // no-cors: Google gives no readable response, so only network failures can be detected
       fetch(GOOGLE_FORM, { method: "POST", mode: "no-cors", body: buildPayload() })
         .then(function () {

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pill Identifier — As-Salam Pharmacy</title>
-    <meta name="description" content="Pill identifier coming soon from As-Salam Pharmacy." />
+    <meta name="description" content="Learn how to identify a pill by its imprint, color and shape, and get help from the pharmacists at As-Salam Pharmacy." />
     <meta name="theme-color" content="#0d2444" />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="assets/img/favicon-64.png" />
@@ -85,6 +85,15 @@
     </section>
 
     <div id="footer"></div>
+    <script>
+      (function () {
+        var l;
+        try { l = localStorage.getItem("lang"); } catch (e) {}
+        if (l === "es" || l === "bn") document.write('<script src="js/lang-' + l + '.js"><\/script>');
+      })();
+    </script>
+    <script src="js/i18n.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/chat.js"></script>
   </body>
 </html>

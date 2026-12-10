@@ -108,6 +108,15 @@
     </section>
 
     <div id="footer"></div>
+    <script>
+      (function () {
+        var l;
+        try { l = localStorage.getItem("lang"); } catch (e) {}
+        if (l === "es" || l === "bn") document.write('<script src="js/lang-' + l + '.js"><\/script>');
+      })();
+    </script>
+    <script src="js/i18n.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/chat.js"></script>
   </body>
 </html>
