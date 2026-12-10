@@ -20,7 +20,7 @@
  "<small>06</small>Refill Medication": "<small>06</small>ওষুধ রিফিল",
  "Your neighborhood pharmacy in Jamaica, NY": "জ্যামাইকা, নিউ ইয়র্কে আপনার পাড়ার ফার্মেসি",
  "We care about your <em>health</em> like it’s our own.": "আপনার <em>স্বাস্থ্যের</em> যত্ন নিই নিজের মতো করেই।",
- "At As-Salam Pharmacy, we’re more than just a pharmacy — we’re your trusted health partner. From prescription fulfillment to wellness counseling and specialized health services, our team is here to support your well-being.": "As-Salam Pharmacy-তে আমরা শুধু একটি ফার্মেসি নই — আমরা আপনার বিশ্বস্ত স্বাস্থ্যসঙ্গী। প্রেসক্রিপশন সরবরাহ থেকে শুরু করে সুস্থতা পরামর্শ ও বিশেষ স্বাস্থ্যসেবা পর্যন্ত, আপনার সুস্থতায় পাশে থাকতে আমাদের টিম প্রস্তুত।",
+ "At As-Salam Pharmacy, we’re more than just a pharmacy — we’re your trusted health partner. From prescription fulfillment to wellness counseling and specialized health services, our team is here to support your well-being. Your health is our priority, and we’re always ready to help with expert care and personalized service.": "As-Salam Pharmacy-তে আমরা শুধু একটি ফার্মেসি নই — আমরা আপনার বিশ্বস্ত স্বাস্থ্যসঙ্গী। প্রেসক্রিপশন সরবরাহ থেকে শুরু করে সুস্থতা পরামর্শ ও বিশেষ স্বাস্থ্যসেবা পর্যন্ত, আপনার সুস্থতায় পাশে থাকতে আমাদের টিম প্রস্তুত। আপনার স্বাস্থ্যই আমাদের অগ্রাধিকার, এবং দক্ষ যত্ন ও ব্যক্তিগত সেবা নিয়ে আমরা সবসময় সাহায্য করতে প্রস্তুত।",
  "Call (718) 291-0717": "কল করুন (718) 291-0717",
  "<i class=\"ri-shield-check-fill\"></i><b>Medicaid</b>, <b>Medicare</b> &amp; <b>CVS Caremark</b> accepted": "<i class=\"ri-shield-check-fill\"></i><b>Medicaid</b>, <b>Medicare</b> ও <b>CVS Caremark</b> গ্রহণ করা হয়",
  "English · বাংলা · اردو · हिन्दी": "ইংরেজি · বাংলা · اردو · हिन्दी",
