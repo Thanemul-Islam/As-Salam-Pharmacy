@@ -70,10 +70,7 @@
   var page = document.body.getAttribute("data-page") || "";
 
   function navLinks(cls) {
-    return NAV.filter(function (l) {
-      return cls === "desk" ? l.id !== "refill" : true;
-    })
-      .map(function (l, i) {
+    return NAV.map(function (l, i) {
         var active = l.id === page ? " active" : "";
         return cls === "desk"
           ? '<a href="' + l.href + '" class="' + active.trim() + '">' + l.label + "</a>"
@@ -99,7 +96,7 @@
       '<span class="brand-text"><b>As-Salam</b><small>Pharmacy Inc.</small></span></a>' +
       '<nav class="nav" aria-label="Main">' + navLinks("desk") + "</nav>" +
       '<div class="header-cta">' +
-      '<a class="btn btn-gold btn-sm" href="refill.html"><i class="ri-capsule-fill"></i>Refill Medication</a>' +
+      '<a class="btn btn-gold btn-sm" href="#footer-el"><i class="ri-time-line"></i>Opening Hours</a>' +
       '<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>' +
       "</div></div></header>" +
       '<aside class="mnav" id="mnav" aria-label="Menu"><ul>' + navLinks("mob") + "</ul>" +
@@ -221,7 +218,7 @@
     });
   });
   window.addEventListener("resize", function () {
-    if (window.innerWidth > 1080) setMenu(false);
+    if (window.innerWidth > 1200) setMenu(false);
   });
 
   /* ---------- headline word-split ---------- */

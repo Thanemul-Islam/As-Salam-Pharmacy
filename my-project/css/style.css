@@ -488,7 +488,7 @@ h3 em {
 }
 .nav a {
   position: relative;
-  padding: 0.55rem 0.85rem;
+  padding: 0.55rem 0.8rem;
   font-size: 0.92rem;
   font-weight: 600;
   border-radius: 999px;
@@ -2242,13 +2242,15 @@ h3 em {
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */
-@media (max-width: 1080px) {
+@media (max-width: 1200px) {
   .nav {
     display: none;
   }
   .burger {
     display: block;
   }
+}
+@media (max-width: 1080px) {
   .hero-grid {
     grid-template-columns: 1fr;
     text-align: center;
