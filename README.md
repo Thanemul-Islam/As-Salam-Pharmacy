@@ -4,7 +4,7 @@ Static website for As-Salam Pharmacy Inc. — plain HTML, one stylesheet, one sc
 
 ```
 my-project/
-  index.html, about-us.html, team.html, services.html, patient.html, pill.html, refill.html, assistant.html
+  index.html, about-us.html, team.html, services.html, patient.html, pill.html, refill.html, assistant.html, robot.html
   css/style.css   design system (colors, type, components, animations)
   js/main.js      shared header/footer, open-now status, scroll effects, forms
   js/i18n.js      language switcher engine (English / Español / বাংলা)

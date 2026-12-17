@@ -169,6 +169,7 @@
       '<ul class="contact-lines">' + NAV.map(function (l) {
         return '<li><i class="ri-arrow-right-s-line"></i><a href="' + l.href + '">' + l.label + "</a></li>";
       }).join("") +
+      '<li><i class="ri-robot-2-line"></i><a href="robot.html">Our Pharmacy Robot</a></li>' +
       '<li><i class="ri-chat-smile-3-fill"></i><a href="assistant.html">Ask Our Assistant</a></li></ul>' +
       '<div class="map"><iframe src="' + MAP_EMBED + '" title="Map to As-Salam Pharmacy" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
       "</div></div>" +
@@ -252,7 +253,7 @@
     });
   });
   window.addEventListener("resize", function () {
-    if (window.innerWidth > 1200) setMenu(false);
+    if (window.innerWidth > 1240) setMenu(false);
   });
 
   /* ---------- language picker ---------- */

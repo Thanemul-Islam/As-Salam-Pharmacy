@@ -78,6 +78,7 @@
     refill: { i: "ri-capsule-fill", href: "refill.html", t: { en: "Request a refill", es: "Solicitar resurtido", bn: "রিফিলের অনুরোধ" } },
     pill: { i: "ri-search-eye-line", href: "pill.html", t: { en: "Pill Identifier", es: "Identificador de pastillas", bn: "ট্যাবলেট শনাক্তকারী" } },
     services: { i: "ri-heart-pulse-line", href: "services.html", t: { en: "All services", es: "Todos los servicios", bn: "সব সেবা" } },
+    robot: { i: "ri-robot-2-line", href: "robot.html", t: { en: "Our pharmacy robot", es: "Nuestro robot de farmacia", bn: "আমাদের ফার্মেসি রোবট" } },
     about: { i: "ri-team-line", href: "team.html", t: { en: "Meet the team", es: "Conozca al equipo", bn: "টিমের সঙ্গে পরিচিত হোন" } },
     hours: { i: "ri-time-line", href: "#footer-el", t: { en: "See opening hours", es: "Ver el horario", bn: "খোলার সময় দেখুন" } },
     c911: { i: "ri-alarm-warning-fill", href: "tel:911", t: { en: "Call 911", es: "Llamar al 911", bn: "911-এ কল করুন" } },
@@ -206,6 +207,17 @@
         bn: "ট্যাবলেট শনাক্ত করতে এর ছাপ (অক্ষর/সংখ্যা), রং ও আকার দেখুন। আমাদের ট্যাবলেট শনাক্তকারী পেজে ধাপে ধাপে দেখানো আছে — আর আমাদের ফার্মাসিস্টরা যেকোনো ট্যাবলেট যাচাই করে দিতে খুশি। নিশ্চিত না হয়ে কোনো ওষুধ খাবেন না।",
       },
       acts: ["pill", "call"],
+    },
+    {
+      id: "robot",
+      w: 3,
+      kw: ["robot", "parata", "machine", "maquina", "রোবট", "মেশিন"],
+      a: {
+        en: "We use the Parata Max 2, an automated vial-filling robot. It counts, fills, caps, labels and sorts prescriptions, and a camera images each vial before capping. Our pharmacists still review every prescription, and the robot gives them more time to talk with you.",
+        es: "Usamos el Parata Max 2, un robot automático que llena los frascos. Cuenta, llena, tapa, etiqueta y clasifica las recetas, y una cámara toma imágenes de cada frasco antes de taparlo. Nuestros farmacéuticos siguen revisando cada receta y el robot les deja más tiempo para hablar con usted.",
+        bn: "আমরা Parata Max 2 ব্যবহার করি — একটি স্বয়ংক্রিয় ভায়াল-ফিলিং রোবট। এটি প্রেসক্রিপশন গোনে, ভরে, ঢাকনা লাগায়, লেবেল দেয় ও সাজায়, আর ঢাকনা লাগানোর আগে ক্যামেরা প্রতিটি ভায়ালের ছবি তোলে। আমাদের ফার্মাসিস্টরা এখনও প্রতিটি প্রেসক্রিপশন দেখেন, আর রোবটের কারণে আপনার সঙ্গে কথা বলার সময় বেশি পান।",
+      },
+      acts: ["robot", "call"],
     },
     {
       id: "dmv",
