@@ -18,10 +18,11 @@
   var NAV = [
     { id: "home", href: "index.html", label: "Home", n: "01" },
     { id: "about", href: "about-us.html", label: "About Us", n: "02" },
-    { id: "patient", href: "patient.html", label: "Patient Education", n: "03" },
-    { id: "services", href: "services.html", label: "Services", n: "04" },
-    { id: "pill", href: "pill.html", label: "Pill Identifier", n: "05" },
-    { id: "refill", href: "refill.html", label: "Refill Medication", n: "06" },
+    { id: "team", href: "team.html", label: "Meet the Team", n: "03" },
+    { id: "patient", href: "patient.html", label: "Patient Education", n: "04" },
+    { id: "services", href: "services.html", label: "Services", n: "05" },
+    { id: "pill", href: "pill.html", label: "Pill Identifier", n: "06" },
+    { id: "refill", href: "refill.html", label: "Refill Medication", n: "07" },
   ];
 
   /* ---------- opening hours (America/New_York) ---------- */
@@ -87,7 +88,7 @@
         var active = l.id === page ? " active" : "";
         return cls === "desk"
           ? '<a href="' + l.href + '" class="' + active.trim() + '">' + l.label + "</a>"
-          : '<li><a href="' + l.href + '" class="' + active.trim() + '" style="--i:' + i + '"><small>' + l.n + "</small>" + l.label + "</a></li>";
+          : '<li><a href="' + l.href + '" class="' + active.trim() + '" style="--i:' + i + '"><small data-no-i18n>' + l.n + "</small><span>" + l.label + "</span></a></li>";
       })
       .join("");
   }
@@ -167,7 +168,8 @@
       "<h4>Find Us</h4>" +
       '<ul class="contact-lines">' + NAV.map(function (l) {
         return '<li><i class="ri-arrow-right-s-line"></i><a href="' + l.href + '">' + l.label + "</a></li>";
-      }).join("") + "</ul>" +
+      }).join("") +
+      '<li><i class="ri-chat-smile-3-fill"></i><a href="assistant.html">Ask Our Assistant</a></li></ul>' +
       '<div class="map"><iframe src="' + MAP_EMBED + '" title="Map to As-Salam Pharmacy" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
       "</div></div>" +
       '<div class="copyright"><div class="wrap"><span><span data-no-i18n>&copy; ' + new Date().getFullYear() + "</span> <span>As-Salam Pharmacy Inc. All rights reserved.</span></span>" +

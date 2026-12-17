@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Refill Medication — As-Salam Pharmacy</title>
     <meta name="description" content="Request a prescription refill online from As-Salam Pharmacy and we will notify you when it is ready for pickup." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="As-Salam Pharmacy" />
+    <meta property="og:title" content="Refill Medication — As-Salam Pharmacy" />
+    <meta property="og:description" content="Request a prescription refill online from As-Salam Pharmacy and we will notify you when it is ready for pickup." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="As-Salam Pharmacy Inc. emblem" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0d2444" />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="assets/img/favicon-64.png" />
@@ -14,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.min.css" />
-    <link rel="stylesheet" href="css/style.css?v=20261211" />
+    <link rel="stylesheet" href="css/style.css?v=20261217" />
   </head>
   <body data-page="refill">
     <div id="header"></div>
@@ -57,7 +66,8 @@
               </select>
               <label for="r-opt">Refill option</label>
             </div>
-            <div class="field"><textarea id="r-meds" name="entry.935030306" placeholder=" " required></textarea><label for="r-meds">Medications — list them, or write “All Refills”</label></div>
+            <div class="field"><textarea id="r-meds" name="entry.935030306" placeholder=" " required></textarea><label for="r-meds">Medications</label></div>
+            <p class="hint">List them, or write “All Refills”.</p>
             <label class="consent"><input type="checkbox" required /><span>I consent to the collection and processing of my personal data according to the privacy policy.</span></label>
             
             <button class="btn btn-gold" type="submit" style="justify-self: start"><i class="ri-send-plane-fill"></i>Send refill request</button>
@@ -76,11 +86,11 @@
       (function () {
         var l;
         try { l = localStorage.getItem("lang"); } catch (e) {}
-        if (l === "es" || l === "bn") document.write('<script src="js/lang-' + l + '.js?v=20261211"><\/script>');
+        if (l === "es" || l === "bn") document.write('<script src="js/lang-' + l + '.js?v=20261217"><\/script>');
       })();
     </script>
-    <script src="js/i18n.js?v=20261211"></script>
-    <script src="js/main.js?v=20261211"></script>
-    <script src="js/chat.js?v=20261211"></script>
+    <script src="js/i18n.js?v=20261217"></script>
+    <script src="js/main.js?v=20261217"></script>
+    <script src="js/chat.js?v=20261217"></script>
   </body>
 </html>

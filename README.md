@@ -4,7 +4,7 @@ Static website for As-Salam Pharmacy Inc. — plain HTML, one stylesheet, one sc
 
 ```
 my-project/
-  index.html, about-us.html, services.html, patient.html, pill.html, refill.html
+  index.html, about-us.html, team.html, services.html, patient.html, pill.html, refill.html, assistant.html
   css/style.css   design system (colors, type, components, animations)
   js/main.js      shared header/footer, open-now status, scroll effects, forms
   js/i18n.js      language switcher engine (English / Español / বাংলা)
@@ -32,3 +32,12 @@ current page. Form values (like the refill option sent to the Google Form) alway
 `js/chat.js` answers common questions (hours, refills, insurance, delivery, services…) in the visitor's language. It
 runs entirely in the browser and can only say what is written in its `INTENTS` list — edit answers or add keywords
 there. Medical questions and emergencies are redirected to the pharmacists / 911 / Poison Help.
+The same assistant is built into the page `assistant.html` (any element with `id="chatInline"` makes `chat.js` render
+the chat there instead of as the floating button). `team.html` holds the staff cards; PTCB badges are the
+`.cert` spans on each technician/manager card.
+
+## Link previews (WhatsApp, iMessage, Facebook…)
+Every page has Open Graph tags pointing at `assets/img/og-image.png` (1200×630 logo card). Crawlers need an absolute
+URL, so once the live address is known, change `content="assets/img/og-image.png"` to the full
+`https://your-domain/assets/img/og-image.png` (and add an `og:url` tag) in each HTML file. Apps cache previews, so a
+shared link may keep showing the old picture for a while; Facebook's Sharing Debugger can force a refresh.

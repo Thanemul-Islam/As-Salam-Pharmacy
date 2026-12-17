@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>As-Salam Pharmacy — Your Trusted Neighborhood Pharmacy in Jamaica, NY</title>
     <meta name="description" content="As-Salam Pharmacy Inc. in Jamaica, NY — prescriptions, refills, vaccinations, halal vitamins, multilingual care and more." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="As-Salam Pharmacy" />
+    <meta property="og:title" content="As-Salam Pharmacy — Your Trusted Neighborhood Pharmacy in Jamaica, NY" />
+    <meta property="og:description" content="As-Salam Pharmacy Inc. in Jamaica, NY — prescriptions, refills, vaccinations, halal vitamins, multilingual care and more." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="As-Salam Pharmacy Inc. emblem" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0d2444" />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="assets/img/favicon-64.png" />
@@ -14,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.min.css" />
-    <link rel="stylesheet" href="css/style.css?v=20261211" />
+    <link rel="stylesheet" href="css/style.css?v=20261217" />
   </head>
   <body data-page="home">
     <div id="header"></div>
@@ -163,7 +172,7 @@
             <li><i class="ri-check-line"></i><span><b>Personal attention.</b> We take the time to explain your medications and answer every question.</span></li>
             <li><i class="ri-check-line"></i><span><b>Made for our community.</b> Halal vitamins, Bengali groceries and services that feel like home.</span></li>
           </ul>
-          <a class="btn btn-outline" href="about-us.html">Meet our team <i class="ri-arrow-right-line"></i></a>
+          <a class="btn btn-outline" href="team.html">Meet our team <i class="ri-arrow-right-line"></i></a>
         </div>
       </div>
     </section>
@@ -249,22 +258,24 @@
           </div>
           <div class="card team-card">
             <span class="avatar">A</span>
-            <h3>Asif</h3>
-            <span class="role">Manager / Lead Pharmacy Technician</span>
+            <h3>Asif Ahmed</h3>
+            <span class="role">Manager</span>
+            <span class="cert"><i class="ri-verified-badge-fill"></i>PTCB Certified</span>
           </div>
           <div class="card team-card">
             <span class="avatar">M</span>
             <h3>Monzur</h3>
-            <span class="role">Front Store Manager</span>
+            <span class="role">Front-End Manager</span>
           </div>
           <div class="card team-card">
             <span class="avatar">T</span>
             <h3>Thanem</h3>
             <span class="role">Pharmacy Technician</span>
+            <span class="cert"><i class="ri-verified-badge-fill"></i>PTCB Certified</span>
           </div>
         </div>
         <div class="center" style="margin-top: 2.6rem" data-reveal>
-          <a class="btn btn-outline" href="about-us.html">Meet everyone <i class="ri-arrow-right-line"></i></a>
+          <a class="btn btn-outline" href="team.html">Meet everyone <i class="ri-arrow-right-line"></i></a>
         </div>
       </div>
     </section>
@@ -295,7 +306,10 @@
           <div class="help-card">
             <h4>Still have a question?</h4>
             <p>Our pharmacists are happy to help — call or stop by anytime during opening hours.</p>
-            <a class="btn btn-gold btn-sm" href="tel:+17182910717"><i class="ri-phone-fill"></i>(718) 291-0717</a>
+            <div class="btn-row" style="gap: 0.7rem">
+              <a class="btn btn-gold btn-sm" href="tel:+17182910717"><i class="ri-phone-fill"></i>(718) 291-0717</a>
+              <a class="btn btn-ghost btn-sm" href="assistant.html"><i class="ri-chat-smile-3-fill"></i>Ask our assistant</a>
+            </div>
           </div>
         </div>
         <div data-reveal="right">
@@ -405,11 +419,11 @@
       (function () {
         var l;
         try { l = localStorage.getItem("lang"); } catch (e) {}
-        if (l === "es" || l === "bn") document.write('<script src="js/lang-' + l + '.js?v=20261211"><\/script>');
+        if (l === "es" || l === "bn") document.write('<script src="js/lang-' + l + '.js?v=20261217"><\/script>');
       })();
     </script>
-    <script src="js/i18n.js?v=20261211"></script>
-    <script src="js/main.js?v=20261211"></script>
-    <script src="js/chat.js?v=20261211"></script>
+    <script src="js/i18n.js?v=20261217"></script>
+    <script src="js/main.js?v=20261217"></script>
+    <script src="js/chat.js?v=20261217"></script>
   </body>
 </html>

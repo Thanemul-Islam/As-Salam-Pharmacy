@@ -144,7 +144,7 @@
     }
     if (next === "en" || DICT[next]) return done();
     var s = document.createElement("script");
-    s.src = "js/lang-" + next + ".js?v=20261211";
+    s.src = "js/lang-" + next + ".js?v=20261217";
     s.onload = done;
     s.onerror = function () { console.error("Could not load language file for " + next); };
     document.head.appendChild(s);

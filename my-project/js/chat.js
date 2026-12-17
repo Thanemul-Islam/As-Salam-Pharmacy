@@ -78,7 +78,7 @@
     refill: { i: "ri-capsule-fill", href: "refill.html", t: { en: "Request a refill", es: "Solicitar resurtido", bn: "রিফিলের অনুরোধ" } },
     pill: { i: "ri-search-eye-line", href: "pill.html", t: { en: "Pill Identifier", es: "Identificador de pastillas", bn: "ট্যাবলেট শনাক্তকারী" } },
     services: { i: "ri-heart-pulse-line", href: "services.html", t: { en: "All services", es: "Todos los servicios", bn: "সব সেবা" } },
-    about: { i: "ri-team-line", href: "about-us.html", t: { en: "Meet the team", es: "Conozca al equipo", bn: "টিমের সঙ্গে পরিচিত হোন" } },
+    about: { i: "ri-team-line", href: "team.html", t: { en: "Meet the team", es: "Conozca al equipo", bn: "টিমের সঙ্গে পরিচিত হোন" } },
     hours: { i: "ri-time-line", href: "#footer-el", t: { en: "See opening hours", es: "Ver el horario", bn: "খোলার সময় দেখুন" } },
     c911: { i: "ri-alarm-warning-fill", href: "tel:911", t: { en: "Call 911", es: "Llamar al 911", bn: "911-এ কল করুন" } },
     poison: { i: "ri-first-aid-kit-fill", href: "tel:+18002221222", t: { en: "Poison Help 1-800-222-1222", es: "Poison Help 1-800-222-1222", bn: "Poison Help 1-800-222-1222" } },
@@ -298,11 +298,11 @@
     {
       id: "team",
       w: 2,
-      kw: ["pharmacist", "who!", "owner", "staff", "team", "manager", "technician", "nazmul", "naz!", "asif", "monzur", "thanem", "farmaceutico", "equipo", "dueno", "propietario", "ফার্মাসিস্ট", "টিম", "মালিক", "ম্যানেজার"],
+      kw: ["pharmacist", "who!", "owner", "staff", "team", "manager", "technician", "ptcb", "certified", "associate", "nahar", "nazmul", "naz!", "asif", "monzur", "thanem", "farmaceutico", "equipo", "dueno", "propietario", "ফার্মাসিস্ট", "টিম", "মালিক", "ম্যানেজার"],
       a: {
-        en: "Our team: Nazmul (Naz) — Supervising Pharmacist / Owner; Asif — Manager / Lead Pharmacy Technician; Monzur — Front Store Manager; Thanem — Pharmacy Technician. Call to speak with a pharmacist.",
-        es: "Nuestro equipo: Nazmul (Naz), farmacéutico supervisor y propietario; Asif, gerente y técnico de farmacia principal; Monzur, gerente de tienda; Thanem, técnico de farmacia. Llame para hablar con un farmacéutico.",
-        bn: "আমাদের টিম: Nazmul (Naz) — সুপারভাইজিং ফার্মাসিস্ট / মালিক; Asif — ম্যানেজার / লিড ফার্মেসি টেকনিশিয়ান; Monzur — ফ্রন্ট স্টোর ম্যানেজার; Thanem — ফার্মেসি টেকনিশিয়ান। ফার্মাসিস্টের সঙ্গে কথা বলতে কল করুন।",
+        en: "Our team: Nazmul (Naz) — Supervising Pharmacist / Owner; Asif Ahmed — Manager (PTCB certified); Sayada Nahar — Pharmacy Associate; Malea, Jahid and Thanem — Pharmacy Technicians (PTCB certified); Monzur — Front-End Manager; Tajwar, Salam and Reja — Front-End Associates. Call to speak with a pharmacist.",
+        es: "Nuestro equipo: Nazmul (Naz), farmacéutico supervisor y propietario; Asif Ahmed, gerente (certificado PTCB); Sayada Nahar, asociado/a de farmacia; Malea, Jahid y Thanem, técnicos de farmacia (certificados PTCB); Monzur, gerente de atención al cliente; Tajwar, Salam y Reja, asociados de atención al cliente. Llame para hablar con un farmacéutico.",
+        bn: "আমাদের টিম: Nazmul (Naz) — সুপারভাইজিং ফার্মাসিস্ট / মালিক; Asif Ahmed — ম্যানেজার (PTCB সনদপ্রাপ্ত); Sayada Nahar — ফার্মেসি অ্যাসোসিয়েট; Malea, Jahid ও Thanem — ফার্মেসি টেকনিশিয়ান (PTCB সনদপ্রাপ্ত); Monzur — ফ্রন্ট-এন্ড ম্যানেজার; Tajwar, Salam ও Reja — ফ্রন্ট-এন্ড অ্যাসোসিয়েট। ফার্মাসিস্টের সঙ্গে কথা বলতে কল করুন।",
       },
       acts: ["about", "call"],
     },
@@ -463,17 +463,23 @@
     ".chat-launch{position:fixed;right:1.4rem;bottom:1.4rem;z-index:1990}" +
     ".chat{position:fixed;right:1.4rem;bottom:1.4rem;z-index:2000}" +
     ".chat[hidden],.chat-backdrop[hidden]{display:none}" +
-    ".chat-backdrop{position:fixed;inset:0;z-index:1995}";
+    ".chat-backdrop{position:fixed;inset:0;z-index:1995}" +
+    ".chat.inline{position:relative;right:auto;left:auto;bottom:auto;z-index:auto;width:100%}";
   document.head.appendChild(crit);
+
+  // On the assistant page the chat is built into the page (#chatInline) instead of floating.
+  var inlineHost = document.getElementById("chatInline");
 
   var root = document.createElement("div");
   root.className = "chat-root";
   root.setAttribute("data-no-i18n", "");
   root.innerHTML =
-    '<div class="chat-backdrop" id="chatBackdrop" hidden></div>' +
-    '<button class="chat-launch" id="chatLaunch" type="button" aria-expanded="false" aria-controls="chatPanel">' +
-    '<i class="ri-chat-smile-3-fill"></i><span class="chat-launch-t"></span></button>' +
-    '<section class="chat" id="chatPanel" role="dialog" aria-labelledby="chatTitle" hidden>' +
+    (inlineHost
+      ? ""
+      : '<div class="chat-backdrop" id="chatBackdrop" hidden></div>' +
+        '<button class="chat-launch" id="chatLaunch" type="button" aria-expanded="false" aria-controls="chatPanel">' +
+        '<i class="ri-chat-smile-3-fill"></i><span class="chat-launch-t"></span></button>') +
+    '<section class="chat' + (inlineHost ? " inline" : "") + '" id="chatPanel" role="' + (inlineHost ? "region" : "dialog") + '" aria-labelledby="chatTitle"' + (inlineHost ? "" : " hidden") + ">" +
     '<header class="chat-head">' +
     '<img src="assets/img/logo-256.png" alt="" width="44" height="44">' +
     '<div class="chat-head-t"><b id="chatTitle"></b><small></small></div>' +
@@ -487,7 +493,7 @@
     '<button type="submit" class="chat-send"><i class="ri-send-plane-2-fill"></i></button></form>' +
     '<p class="chat-foot"></p>' +
     "</section>";
-  document.body.appendChild(root);
+  (inlineHost || document.body).appendChild(root);
 
   var $ = function (id) {
     return document.getElementById(id);
@@ -500,8 +506,10 @@
     input = $("chatInput");
 
   function labels() {
-    launch.querySelector(".chat-launch-t").textContent = pick(UI.launch);
-    launch.setAttribute("aria-label", pick(UI.open));
+    if (launch) {
+      launch.querySelector(".chat-launch-t").textContent = pick(UI.launch);
+      launch.setAttribute("aria-label", pick(UI.open));
+    }
     $("chatTitle").textContent = pick(UI.title);
     panel.querySelector(".chat-head small").textContent = pick(UI.sub);
     $("chatClose").setAttribute("aria-label", pick(UI.close));
@@ -607,14 +615,21 @@
   }
 
   function setOpen(open) {
-    state.open = open;
+    if (inlineHost) {
+      open = true; // built-in chat is always open (and never marks the floating chat as open on other pages)
+      state.open = false;
+    } else {
+      state.open = open;
+    }
     save();
     panel.hidden = !open;
-    $("chatBackdrop").hidden = !open;
-    // on phones the open chat behaves like a full overlay: the page behind it doesn't scroll
-    document.body.classList.toggle("chat-open", open);
-    root.classList.toggle("open", open);
-    launch.setAttribute("aria-expanded", String(open));
+    if (!inlineHost) {
+      $("chatBackdrop").hidden = !open;
+      // on phones the open chat behaves like a full overlay: the page behind it doesn't scroll
+      document.body.classList.toggle("chat-open", open);
+      root.classList.toggle("open", open);
+      launch.setAttribute("aria-expanded", String(open));
+    }
     if (open) {
       if (!state.msgs.length) {
         state.msgs.push({ r: "b", t: pick(UI.welcome), k: [] });
@@ -622,19 +637,21 @@
       }
       render();
       // don't pop the keyboard up on phones
-      if (window.matchMedia("(min-width: 700px)").matches) setTimeout(function () { input.focus(); }, 60);
+      if (!inlineHost && window.matchMedia("(min-width: 700px)").matches) setTimeout(function () { input.focus(); }, 60);
     }
   }
 
-  $("chatBackdrop").addEventListener("click", function () {
-    setOpen(false);
-  });
-  launch.addEventListener("click", function () {
-    setOpen(!state.open);
-  });
+  if (!inlineHost) {
+    $("chatBackdrop").addEventListener("click", function () {
+      setOpen(false);
+    });
+    launch.addEventListener("click", function () {
+      setOpen(!state.open);
+    });
+  }
   $("chatClose").addEventListener("click", function () {
     setOpen(false);
-    launch.focus();
+    if (launch) launch.focus();
   });
   $("chatClear").addEventListener("click", function () {
     state.msgs = [{ r: "b", t: pick(UI.welcome), k: [] }];
@@ -648,15 +665,23 @@
     ask(v);
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && state.open) setOpen(false);
+    if (e.key === "Escape" && state.open && !inlineHost) setOpen(false);
   });
   document.addEventListener("langchange", function () {
     labels();
-    if (state.open) render();
+    if (state.open || inlineHost) render();
+  });
+
+  // any element with data-ask="..." (suggestion chips on the assistant page) asks that question
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-ask]");
+    if (!b) return;
+    if (!inlineHost) setOpen(true);
+    ask(b.textContent, b.getAttribute("data-intent") || undefined);
   });
 
   labels();
-  if (state.open) setOpen(true);
+  if (state.open || inlineHost) setOpen(true);
 
   window.CHAT = { match: match, ask: ask, open: setOpen }; // handy for testing
 })();
